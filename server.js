@@ -19,6 +19,10 @@ const crypto = require("crypto");
 
 const PORT = parseInt(process.env.PORT || "3000", 10);
 const PUBLIC_DIR = path.join(__dirname, "public");
+/* Favicon/OG en base64 (assets-data.js): se decodifican una vez al arrancar. */
+const ASSETS = require(path.join(PUBLIC_DIR, "assets-data.js"));
+const ASSET_BUFFERS = {};
+for (const key of Object.keys(ASSETS)) ASSET_BUFFERS[key] = Buffer.from(ASSETS[key], "base64");
 const ADMIN_USER = process.env.ADMIN_USER || "admin";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 /* Si falta SESSION_SECRET se deriva de ADMIN_PASSWORD (nunca un valor fijo
@@ -515,6 +519,34 @@ function sendFile(res, file, contentType) {
     res.end(data);
   });
 }
+function sendAsset(res, buffer, contentType) {
+  res.writeHead(200, {
+    "Content-Type": contentType,
+    "Content-Length": buffer.length,
+    "Cache-Control": "public, max-age=604800",
+    "X-Content-Type-Options": "nosniff"
+  });
+  res.end(buffer);
+}
+/* Index con URL absoluta para OG/Twitter según el dominio real (Coolify
+ * pasa x-forwarded-proto/host). Reemplaza el marcador __SITE_URL__. */
+function sendIndex(req, res) {
+  fs.readFile(path.join(PUBLIC_DIR, "index.html"), "utf8", (err, html) => {
+    if (err) { sendJson(res, 500, { error: "No se pudo leer index.html" }); return; }
+    const proto = String(req.headers["x-forwarded-proto"] || "http").split(",")[0].trim();
+    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "localhost").split(",")[0].trim();
+    const safeHost = /^[A-Za-z0-9.\-:[\]]+$/.test(host) ? host : "localhost";
+    const siteUrl = (proto === "https" ? "https" : "http") + "://" + safeHost;
+    const body = html.split("__SITE_URL__").join(siteUrl);
+    res.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-cache",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "same-origin"
+    });
+    res.end(body);
+  });
+}
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -546,10 +578,40 @@ async function handle(req, res) {
 
   /* ---- público ---- */
   if (method === "GET" && (pathname === "/" || pathname === "/index.html")) {
-    return sendFile(res, path.join(PUBLIC_DIR, "index.html"), "text/html; charset=utf-8");
+    return sendIndex(req, res);
   }
   if (method === "GET" && (pathname === "/admin" || pathname === "/admin.html")) {
     return sendFile(res, path.join(PUBLIC_DIR, "admin.html"), "text/html; charset=utf-8");
+  }
+  if (method === "GET" && pathname === "/favicon.svg") {
+    return sendFile(res, path.join(PUBLIC_DIR, "favicon.svg"), "image/svg+xml");
+  }
+  if (method === "GET" && pathname === "/favicon.ico") {
+    return sendAsset(res, ASSET_BUFFERS.faviconIco, "image/x-icon");
+  }
+  if (method === "GET" && pathname === "/favicon-32.png") {
+    return sendAsset(res, ASSET_BUFFERS.favicon32, "image/png");
+  }
+  if (method === "GET" && pathname === "/apple-touch-icon.png") {
+    return sendAsset(res, ASSET_BUFFERS.appleTouchIcon, "image/png");
+  }
+  if (method === "GET" && pathname === "/icon-512.png") {
+    return sendAsset(res, ASSET_BUFFERS.icon512, "image/png");
+  }
+  if (method === "GET" && pathname === "/og-image.png") {
+    return sendAsset(res, ASSET_BUFFERS.ogImage, "image/png");
+  }
+  if (method === "GET" && pathname === "/site.webmanifest") {
+    const manifest = JSON.stringify({
+      name: "MiraMais", short_name: "MiraMais", start_url: "/", display: "standalone",
+      background_color: "#071a33", theme_color: "#071a33",
+      icons: [
+        { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+        { src: "/icon-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    });
+    res.writeHead(200, { "Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=604800" });
+    return res.end(manifest);
   }
   if (method === "GET" && pathname === "/healthz") {
     return sendJson(res, 200, { ok: true, db: store.mode });
