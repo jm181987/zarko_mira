@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>MiraMais — Panel admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a33; --navy2:#0a2a52; --navy3:#103a6e;
+  --green:#2ee66b; --green-dark:#0d9b45; --green-soft:#e2fbe9;
+  --orange:#ff6b1a; --orange-dark:#e04e00; --orange-soft:#fff1e8;
+  --bg:#edf2f7; --card:#ffffff; --ink:#12263d; --muted:#5b6f84; --line:#dce5ee;
+  --radius:18px; --shadow:0 10px 28px rgba(7,26,51,.14); --danger:#c81e3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;font-size:1rem}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+header{
+  background:radial-gradient(520px 280px at 95% -30%, rgba(46,230,107,.35), transparent 60%),
+             linear-gradient(160deg,var(--navy3),var(--navy) 62%);
+  color:#fff;padding:26px clamp(16px,4vw,44px) 30px;
+}
+.head-row{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,2.8rem);line-height:1;letter-spacing:-.02em}
+.logo .mais{color:var(--green)}
+.head-sub{margin:6px 0 0;color:#cfe3f5;font-weight:600}
+.head-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  min-height:48px;padding:0 20px;border-radius:999px;border:2px solid transparent;
+  font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--navy);color:#fff;text-decoration:none;font-size:.98rem;
+}
+.btn:active{transform:scale(.98)}
+.btn.green{background:var(--green);color:var(--navy)}
+.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.btn.light{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn.danger{background:#fff;border-color:#f3b8c4;color:var(--danger)}
+.btn.orange{background:var(--orange);color:#fff}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+
+main{max-width:1280px;margin:0 auto;padding:22px clamp(16px,4vw,44px) 90px;width:100%}
+
+/* login */
+.login-wrap{max-width:460px;margin:34px auto 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 16px rgba(7,26,51,.06)}
+.card h2{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 6px;font-size:1.5rem}
+.muted{color:var(--muted);font-weight:600;line-height:1.5}
+.alert{border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.5;margin:14px 0}
+.alert.warn{background:var(--orange-soft);color:#8a3600;border:1px solid #ffd3b3}
+.alert.error{background:#fdecef;color:#8f1229;border:1px solid #f6c3d4}
+.alert.ok{background:var(--green-soft);color:#0a5c2a;border:1px solid #a9eec0}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{
+  min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--line);
+  background:#fff;font-weight:800;color:var(--muted);font-size:1rem;
+}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:var(--green)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.sec-head h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.4rem,3vw,1.8rem);margin:0}
+.count-note{color:var(--muted);font-weight:700}
+
+/* listas */
+.list{display:grid;gap:12px}
+@media(min-width:900px){.list{grid-template-columns:1fr 1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start;min-width:0}
+.swatch{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.item .info{flex:1;min-width:0}
+.item h3{margin:0;font-size:1.05rem;overflow-wrap:break-word}
+.item .meta{margin:3px 0 0;color:var(--muted);font-weight:600;font-size:.9rem;line-height:1.45;overflow-wrap:break-word}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.badge{font-size:.75rem;font-weight:800;border-radius:999px;padding:4px 10px;background:#eef4fa;color:var(--navy2)}
+.badge.on{background:var(--green-soft);color:var(--green-dark)}
+.badge.off{background:#fdecef;color:var(--danger)}
+.badge.flash{background:var(--orange-soft);color:var(--orange-dark)}
+.item .actions{display:flex;flex-direction:column;gap:8px;flex:none}
+.item .actions .btn{min-height:48px;padding:0 16px}
+@media(max-width:480px){
+  .item{flex-wrap:wrap}
+  .item .actions{flex-direction:row;width:100%}
+  .item .actions .btn{flex:1}
+}
+.empty{background:var(--card);border:1.5px dashed #b9c9da;border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--muted);font-weight:700}
+
+/* formularios */
+.form-card{margin-bottom:20px;border:2px solid var(--green)}
+.form-card h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 4px;font-size:1.35rem}
+.grid{display:grid;gap:14px;margin-top:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .full{grid-column:1/-1}}
+label.field{display:block;font-weight:800;font-size:.9rem;color:var(--navy2)}
+label.field small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.4}
+label.field input,label.field select,label.field textarea{
+  width:100%;margin-top:7px;min-height:52px;border:2px solid var(--line);border-radius:14px;
+  padding:12px 14px;background:#fff;color:var(--ink);
+}
+label.field textarea{min-height:76px;resize:vertical;line-height:1.45}
+label.field input:focus,label.field select:focus,label.field textarea:focus{border-color:var(--green-dark);outline:none}
+.color-row{display:flex;gap:10px;align-items:stretch;margin-top:7px}
+.color-row input{flex:1;margin-top:0!important;min-width:0}
+.color-preview{flex:none;width:58px;border-radius:14px;border:2px solid var(--line)}
+.check{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:800;color:var(--navy2);cursor:pointer}
+.check input{width:26px;height:26px;accent-color:var(--green-dark);flex:none}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.form-actions .btn{flex:1;min-width:160px;min-height:54px}
+.form-error{margin-top:14px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,16px);background:var(--navy);color:#fff;font-weight:700;
+  border-radius:18px;padding:14px 22px;z-index:60;opacity:0;pointer-events:none;transition:.25s;
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow);line-height:1.45;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:var(--orange-dark)}
+.toast.error{background:var(--danger)}
+.credit{padding:28px 0 4px;text-align:center;color:var(--muted);font-size:.88rem;font-weight:700}
+.credit b{color:var(--navy2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <div class="logo">Mira<span class="mais">Mais</span></div>
+      <p class="head-sub">Panel admin · gestioná empresas, queimas, categorías y precios</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">Ver sitio público</a>
+      <button class="btn ghost" type="button" id="logout" hidden>Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== login ===== -->
+  <section id="view-login" class="login-wrap">
+    <div class="card">
+      <h2>Iniciar sesión</h2>
+      <p class="muted">Entrá con el usuario y la contraseña definidos en el servidor (ADMIN_USER / ADMIN_PASSWORD).</p>
+      <div class="alert warn" id="login-disabled" hidden>
+        El login está deshabilitado: falta definir <b>ADMIN_PASSWORD</b> en Coolify → Environment Variables. Sin esa variable no hay contraseña por defecto.
+      </div>
+      <div class="alert error" id="login-error" hidden></div>
+      <form id="login-form">
+        <div class="grid" style="grid-template-columns:1fr">
+          <label class="field">Usuario
+            <input id="login-user" autocomplete="username" required>
+          </label>
+          <label class="field">Contraseña
+            <input id="login-pass" type="password" autocomplete="current-password" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn green" type="submit" id="login-btn">Entrar al panel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== panel ===== -->
+  <section id="view-panel" hidden>
+    <nav class="tabs" aria-label="Secciones del panel">
+      <button type="button" data-tab="businesses" class="on">Empresas</button>
+      <button type="button" data-tab="flash">Queimas de estoque</button>
+      <button type="button" data-tab="categories">Categorías</button>
+      <button type="button" data-tab="prices">Precios de planes</button>
+    </nav>
+    <div class="alert error" id="panel-error" hidden></div>
+
+    <!-- empresas -->
+    <div data-section="businesses">
+      <div class="sec-head">
+        <div><h2>Empresas del club</h2><span class="count-note" id="biz-count"></span></div>
+        <button class="btn green" type="button" data-new="businesses">+ Nueva empresa</button>
+      </div>
+      <form class="card form-card" id="form-businesses" hidden>
+        <h3 id="biz-form-title">Nueva empresa</h3>
+        <p class="muted">Todo lo que guardes se refleja enseguida en el sitio público.</p>
+        <div class="grid">
+          <label class="field">Nombre PT *<input id="b-name-pt" required></label>
+          <label class="field">Nombre ES *<input id="b-name-es" required></label>
+          <label class="field">Rubro PT *<input id="b-kind-pt" required></label>
+          <label class="field">Rubro ES *<input id="b-kind-es" required></label>
+          <label class="field">Ciudad *<input id="b-city" required></label>
+          <label class="field">Categoría *<select id="b-cat" required></select></label>
+          <label class="field">% de descuento *<input id="b-pct" type="number" min="0" max="100" step="1" required></label>
+          <label class="field">Orden<input id="b-order" type="number" step="1" value="0"></label>
+          <label class="field full">Oferta PT *<textarea id="b-offer-pt" required></textarea></label>
+          <label class="field full">Oferta ES *<textarea id="b-offer-es" required></textarea></label>
+          <label class="field full">Color / gradiente *
+            <small>Ej.: linear-gradient(140deg,#123f74,#071a33)</small>
+            <span class="color-row"><input id="b-color" required data-preview="b-color-preview"><span class="color-preview" id="b-color-preview"></span></span>
+          </label>
+          <label class="field full">Glyph SVG (atributo d del path) *
+            <small>Solo el contenido de d="…", sin la etiqueta svg. Ej.: M12 4v16M4 12h16</small>
+            <textarea id="b-glyph" required></textarea>
+          </label>
+          <label class="check"><input type="checkbox" id="b-active" checked> Activa (visible en el sitio)</label>
+        </div>
+        <div class="alert error form-error" hidden></div>
+        <div class="form-actions">
+          <button class="btn green" type="submit">Guardar empresa</button>
+          <button class="btn light" type="button" data-cancel="businesses">Cancelar</button>
+        </div>
+      </form>
+      <div class="list" id="biz-list"></div>
+    </div>
+
+    <!-- queimas -->
+    <div data-section="flash" hidden>
+      <div class="sec-head">
+        <div><h2>Queima de estoque</h2><span class="count-note" id="flash-count"></span></div>
+        <button class="btn orange" type="button" data-new="flash">+ Nueva queima</button>
+      </div>
+      <form class="card form-card" id="form-flash" hidden>
+        <h3 id="flash-form-title">Nueva queima</h3>
+        <p class="muted">La cantidad baja sola cuando alguien reserva en el sitio.</p>
+        <div class="grid">
+          <label class="field">Título PT *<input id="f-title-pt" required></label>
+          <label class="field">Título ES *<input id="f-title-es" required></label>
+          <label class="field">Comercio PT *<input id="f-shop-pt" required></label>
+          <label class="field">Comercio ES *<input id="f-shop-es" required></label>
+          <label class="field">Precio desde PT (R$) *<input id="f-from-pt" type="number" min="0" step="0.01" required></label>
+          <label class="field">Precio hasta PT (R$) *<input id="f-to-pt" type="number" min="0" step="0.01" required></label>
+          <label class="field">Precio desde ES ($U) *<input id="f-from-es" type="number" min="0" step="0.01" required></label>
+          <label class="field">Precio hasta ES ($U) *<input id="f-to-es" type="number" min="0" step="0.01" required></label>
+          <label class="field">Cantidad disponible *<input id="f-qty" type="number" min="0" step="1" required></label>
+          <label class="field">Orden<input id="f-order" type="number" step="1" value="0"></label>
+          <label class="field full">Color / gradiente *
+            <small>Ej.: linear-gradient(140deg,#5b2a86,#241040)</small>
+            <span class="color-row"><input id="f-color" required data-preview="f-color-preview"><span class="color-preview" id="f-color-preview"></span></span>
+          </label>
+          <label class="field full">Glyph SVG (atributo d del path) *
+            <small>Solo el contenido de d="…", sin la etiqueta svg.</small>
+            <textarea id="f-glyph" required></textarea>
+          </label>
+          <label class="check"><input type="checkbox" id="f-active" checked> Activa (visible en el sitio)</label>
+        </div>
+        <div class="alert error form-error" hidden></div>
+        <div class="form-actions">
+          <button class="btn orange" type="submit">Guardar queima</button>
+          <button class="btn light" type="button" data-cancel="flash">Cancelar</button>
+        </div>
+      </form>
+      <div class="list" id="flash-list"></div>
+    </div>
+
+    <!-- categorías -->
+    <div data-section="categories" hidden>
+      <div class="sec-head">
+        <div><h2>Categorías</h2><span class="count-note" id="cat-count"></span></div>
+        <button class="btn green" type="button" data-new="categories">+ Nueva categoría</button>
+      </div>
+      <form class="card form-card" id="form-categories" hidden>
+        <h3 id="cat-form-title">Nueva categoría</h3>
+        <p class="muted">El id no se puede cambiar después de crearla (las empresas lo usan).</p>
+        <div class="grid">
+          <label class="field">Id *
+            <small>Minúsculas, sin espacios. Ej.: comer, belleza, mascotas</small>
+            <input id="c-id" required pattern="[a-z0-9_-]+">
+          </label>
+          <label class="field">Orden<input id="c-order" type="number" step="1" value="0"></label>
+          <label class="field">Etiqueta PT *<input id="c-pt" required></label>
+          <label class="field">Etiqueta ES *<input id="c-es" required></label>
+          <label class="field full">Icono SVG (contenido interno) *
+            <small>Las etiquetas internas del svg, ej.: &lt;path d="M12 4v16M4 12h16"/&gt;</small>
+            <textarea id="c-icon" required></textarea>
+          </label>
+          <label class="check"><input type="checkbox" id="c-active" checked> Activa (visible en el sitio)</label>
+        </div>
+        <div class="alert error form-error" hidden></div>
+        <div class="form-actions">
+          <button class="btn green" type="submit">Guardar categoría</button>
+          <button class="btn light" type="button" data-cancel="categories">Cancelar</button>
+        </div>
+      </form>
+      <div class="list" id="cat-list"></div>
+    </div>
+
+    <!-- precios -->
+    <div data-section="prices" hidden>
+      <div class="sec-head"><h2>Precios de planes</h2></div>
+      <form class="card form-card" id="form-prices">
+        <h3>Fundador y Regular</h3>
+        <p class="muted">Texto tal cual se muestra en la pantalla Clube/Club, por idioma. Ej.: R$ 11,50 o $U 95.</p>
+        <div class="grid">
+          <label class="field">Fundador PT *<input id="p-pt-founder" required></label>
+          <label class="field">Regular PT *<input id="p-pt-regular" required></label>
+          <label class="field">Fundador ES *<input id="p-es-founder" required></label>
+          <label class="field">Regular ES *<input id="p-es-regular" required></label>
+        </div>
+        <div class="alert error form-error" hidden></div>
+        <div class="alert ok" id="prices-ok" hidden>Precios guardados. Ya se ven en el sitio público.</div>
+        <div class="form-actions">
+          <button class="btn green" type="submit">Guardar precios</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <p class="credit">App producido por <b>ZARKO Inteligência Comercial</b></p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var content = { categories: [], businesses: [], flash: [], prices: null };
+var editing = { businesses: null, flash: null, categories: null };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+var toastTimer = null;
+function toast(msg, kind) {
+  var el = $("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (kind ? " " + kind : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.className = "toast"; }, 3600);
+}
+function api(path, options) {
+  options = options || {};
+  options.headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+  return fetch(path, options).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (data) {
+      if (!r.ok) {
+        if (r.status === 401 && path !== "/api/admin/login") showLogin();
+        throw new Error(data.error || ("Error " + r.status));
+      }
+      return data;
+    });
+  });
+}
+function icon(path, size) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + esc(path) + '"/></svg>';
+}
+function catLabel(id) {
+  var c = content.categories.filter(function (x) { return x.id === id; })[0];
+  return c ? c.es + " (" + c.id + ")" : id;
+}
+
+/* ---------- vistas ---------- */
+function showLogin() {
+  $("view-login").hidden = false;
+  $("view-panel").hidden = true;
+  $("logout").hidden = true;
+}
+function showPanel() {
+  $("view-login").hidden = true;
+  $("view-panel").hidden = false;
+  $("logout").hidden = false;
+}
+
+function renderAll() {
+  /* select de categorías */
+  var sel = $("b-cat");
+  var current = sel.value;
+  sel.innerHTML = content.categories.map(function (c) {
+    return '<option value="' + esc(c.id) + '">' + esc(c.es) + " / " + esc(c.pt) + " (" + esc(c.id) + ")</option>";
+  }).join("");
+  if (current) sel.value = current;
+
+  $("biz-count").textContent = content.businesses.length + " empresa(s) · " +
+    content.businesses.filter(function (b) { return b.active; }).length + " activa(s)";
+  $("biz-list").innerHTML = content.businesses.length ? content.businesses.map(function (b) {
+    return '<article class="item"><span class="swatch" style="background:' + esc(b.color) + '">' + icon(b.glyph, 30) + '</span>'
+      + '<div class="info"><h3>' + esc(b.name.es) + ' · -' + b.pct + '%</h3>'
+      + '<p class="meta">' + esc(b.kind.es) + " · " + esc(b.city) + "<br>" + esc(b.offer.es) + "</p>"
+      + '<div class="badges"><span class="badge ' + (b.active ? "on" : "off") + '">' + (b.active ? "Activa" : "Inactiva") + "</span>"
+      + '<span class="badge">' + esc(catLabel(b.cat)) + '</span><span class="badge">Orden ' + b.sort_order + "</span></div></div>"
+      + '<div class="actions"><button type="button" class="btn light" data-edit="businesses" data-id="' + esc(b.id) + '">Editar</button>'
+      + '<button type="button" class="btn danger" data-del="businesses" data-id="' + esc(b.id) + '" data-name="' + esc(b.name.es) + '">Borrar</button></div></article>';
+  }).join("") : '<div class="empty">Todavía no hay empresas. Creá la primera con “+ Nueva empresa”.</div>';
+
+  $("flash-count").textContent = content.flash.length + " queima(s) · " +
+    content.flash.filter(function (f) { return f.active; }).length + " activa(s)";
+  $("flash-list").innerHTML = content.flash.length ? content.flash.map(function (f) {
+    return '<article class="item"><span class="swatch" style="background:' + esc(f.color) + '">' + icon(f.glyph, 30) + '</span>'
+      + '<div class="info"><h3>' + esc(f.title.es) + "</h3>"
+      + '<p class="meta">' + esc(f.shop.es) + "<br>PT: R$ " + f.from.pt + " → R$ " + f.to.pt + " · ES: $U " + f.from.es + " → $U " + f.to.es + "</p>"
+      + '<div class="badges"><span class="badge ' + (f.active ? "on" : "off") + '">' + (f.active ? "Activa" : "Inactiva") + "</span>"
+      + '<span class="badge flash">Quedan ' + f.qty + '</span><span class="badge">Orden ' + f.sort_order + "</span></div></div>"
+      + '<div class="actions"><button type="button" class="btn light" data-edit="flash" data-id="' + esc(f.id) + '">Editar</button>'
+      + '<button type="button" class="btn danger" data-del="flash" data-id="' + esc(f.id) + '" data-name="' + esc(f.title.es) + '">Borrar</button></div></article>';
+  }).join("") : '<div class="empty">Todavía no hay queimas. Creá la primera con “+ Nueva queima”.</div>';
+
+  $("cat-count").textContent = content.categories.length + " categoría(s)";
+  $("cat-list").innerHTML = content.categories.length ? content.categories.map(function (c) {
+    return '<article class="item"><span class="swatch" style="background:var(--navy);color:var(--green)">'
+      + '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.icon + "</svg></span>"
+      + '<div class="info"><h3>' + esc(c.es) + " / " + esc(c.pt) + "</h3>"
+      + '<p class="meta">id: ' + esc(c.id) + "</p>"
+      + '<div class="badges"><span class="badge ' + (c.active ? "on" : "off") + '">' + (c.active ? "Activa" : "Inactiva") + "</span>"
+      + '<span class="badge">Orden ' + c.sort_order + "</span></div></div>"
+      + '<div class="actions"><button type="button" class="btn light" data-edit="categories" data-id="' + esc(c.id) + '">Editar</button>'
+      + '<button type="button" class="btn danger" data-del="categories" data-id="' + esc(c.id) + '" data-name="' + esc(c.es) + '">Borrar</button></div></article>';
+  }).join("") : '<div class="empty">Todavía no hay categorías.</div>';
+
+  if (content.prices) {
+    $("p-pt-founder").value = content.prices.pt.founder;
+    $("p-pt-regular").value = content.prices.pt.regular;
+    $("p-es-founder").value = content.prices.es.founder;
+    $("p-es-regular").value = content.prices.es.regular;
+  }
+}
+function loadContent() {
+  return api("/api/admin/content").then(function (data) {
+    content = data;
+    $("panel-error").hidden = true;
+    renderAll();
+  }).catch(function (err) {
+    var box = $("panel-error");
+    box.textContent = "No se pudo cargar el contenido: " + err.message;
+    box.hidden = false;
+    toast("Error al cargar: " + err.message, "error");
+  });
+}
+
+/* ---------- formularios ---------- */
+function setPreview(input) {
+  var prev = $(input.getAttribute("data-preview"));
+  if (prev) prev.style.background = input.value || "#fff";
+}
+document.querySelectorAll("[data-preview]").forEach(function (input) {
+  input.addEventListener("input", function () { setPreview(input); });
+});
+function formError(form, msg) {
+  var box = form.querySelector(".form-error");
+  if (msg) { box.textContent = msg; box.hidden = false; }
+  else box.hidden = true;
+}
+function val(id) { return $(id).value.trim(); }
+function numVal(id, label) {
+  var n = Number($(id).value.replace(",", "."));
+  if ($(id).value.trim() === "" || !Number.isFinite(n)) throw new Error(label + " debe ser un número.");
+  return n;
+}
+function openForm(entity, item) {
+  editing[entity] = item ? item.id : null;
+  var form = $("form-" + entity);
+  form.reset();
+  formError(form, "");
+  if (entity === "businesses") {
+    $("biz-form-title").textContent = item ? "Editar empresa" : "Nueva empresa";
+    if (item) {
+      $("b-name-pt").value = item.name.pt; $("b-name-es").value = item.name.es;
+      $("b-kind-pt").value = item.kind.pt; $("b-kind-es").value = item.kind.es;
+      $("b-city").value = item.city; $("b-cat").value = item.cat;
+      $("b-pct").value = item.pct; $("b-order").value = item.sort_order;
+      $("b-offer-pt").value = item.offer.pt; $("b-offer-es").value = item.offer.es;
+      $("b-color").value = item.color; $("b-glyph").value = item.glyph;
+      $("b-active").checked = !!item.active;
+    } else {
+      $("b-order").value = content.businesses.length + 1;
+      $("b-active").checked = true;
+    }
+    setPreview($("b-color"));
+  }
+  if (entity === "flash") {
+    $("flash-form-title").textContent = item ? "Editar queima" : "Nueva queima";
+    if (item) {
+      $("f-title-pt").value = item.title.pt; $("f-title-es").value = item.title.es;
+      $("f-shop-pt").value = item.shop.pt; $("f-shop-es").value = item.shop.es;
+      $("f-from-pt").value = item.from.pt; $("f-to-pt").value = item.to.pt;
+      $("f-from-es").value = item.from.es; $("f-to-es").value = item.to.es;
+      $("f-qty").value = item.qty; $("f-order").value = item.sort_order;
+      $("f-color").value = item.color; $("f-glyph").value = item.glyph;
+      $("f-active").checked = !!item.active;
+    } else {
+      $("f-order").value = content.flash.length + 1;
+      $("f-active").checked = true;
+    }
+    setPreview($("f-color"));
+  }
+  if (entity === "categories") {
+    $("cat-form-title").textContent = item ? "Editar categoría" : "Nueva categoría";
+    $("c-id").disabled = !!item;
+    if (item) {
+      $("c-id").value = item.id; $("c-pt").value = item.pt; $("c-es").value = item.es;
+      $("c-icon").value = item.icon; $("c-order").value = item.sort_order;
+      $("c-active").checked = !!item.active;
+    } else {
+      $("c-order").value = content.categories.length + 1;
+      $("c-active").checked = true;
+    }
+  }
+  form.hidden = false;
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  var first = form.querySelector("input:not([disabled]), select, textarea");
+  if (first) first.focus({ preventScroll: true });
+}
+function closeForm(entity) {
+  editing[entity] = null;
+  $("form-" + entity).hidden = true;
+}
+function gather(entity) {
+  if (entity === "businesses") {
+    var pct = numVal("b-pct", "El % de descuento");
+    if (pct < 0 || pct > 100 || !Number.isInteger(pct)) throw new Error("El % de descuento debe ser un entero entre 0 y 100.");
+    return {
+      name: { pt: val("b-name-pt"), es: val("b-name-es") },
+      kind: { pt: val("b-kind-pt"), es: val("b-kind-es") },
+      city: val("b-city"), cat: $("b-cat").value, pct: pct,
+      offer: { pt: val("b-offer-pt"), es: val("b-offer-es") },
+      color: val("b-color"), glyph: val("b-glyph"),
+      sort_order: numVal("b-order", "El orden"), active: $("b-active").checked
+    };
+  }
+  if (entity === "flash") {
+    var qty = numVal("f-qty", "La cantidad");
+    if (qty < 0 || !Number.isInteger(qty)) throw new Error("La cantidad debe ser un entero >= 0.");
+    return {
+      title: { pt: val("f-title-pt"), es: val("f-title-es") },
+      shop: { pt: val("f-shop-pt"), es: val("f-shop-es") },
+      from: { pt: numVal("f-from-pt", "Precio desde PT"), es: numVal("f-from-es", "Precio desde ES") },
+      to: { pt: numVal("f-to-pt", "Precio hasta PT"), es: numVal("f-to-es", "Precio hasta ES") },
+      qty: qty, color: val("f-color"), glyph: val("f-glyph"),
+      sort_order: numVal("f-order", "El orden"), active: $("f-active").checked
+    };
+  }
+  return {
+    id: val("c-id").toLowerCase(), pt: val("c-pt"), es: val("c-es"),
+    icon: val("c-icon"), sort_order: numVal("c-order", "El orden"),
+    active: $("c-active").checked
+  };
+}
+var ENTITY_LABEL = { businesses: "Empresa", flash: "Queima", categories: "Categoría" };
+["businesses", "flash", "categories"].forEach(function (entity) {
+  $("form-" + entity).addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var payload;
+    try { payload = gather(entity); }
+    catch (err) { formError(form, err.message); toast(err.message, "error"); return; }
+    var id = editing[entity];
+    var btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = "Guardando…";
+    api("/api/admin/" + entity + (id != null ? "/" + encodeURIComponent(id) : ""), {
+      method: id != null ? "PUT" : "POST",
+      body: JSON.stringify(payload)
+    }).then(function () {
+      toast(ENTITY_LABEL[entity] + (id != null ? " actualizada." : " creada.") + " Ya se ve en el sitio público.");
+      closeForm(entity);
+      return loadContent();
+    }).catch(function (err) {
+      formError(form, err.message);
+      toast("No se pudo guardar: " + err.message, "error");
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "Guardar " + ENTITY_LABEL[entity].toLowerCase();
+    });
+  });
+});
+$("form-prices").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var form = e.target;
+  formError(form, "");
+  $("prices-ok").hidden = true;
+  var payload = {
+    pt: { founder: val("p-pt-founder"), regular: val("p-pt-regular") },
+    es: { founder: val("p-es-founder"), regular: val("p-es-regular") }
+  };
+  var btn = form.querySelector('[type="submit"]');
+  btn.disabled = true; btn.textContent = "Guardando…";
+  api("/api/admin/settings", { method: "PUT", body: JSON.stringify(payload) })
+    .then(function () {
+      $("prices-ok").hidden = false;
+      toast("Precios guardados. Ya se ven en el sitio público.");
+      return loadContent();
+    })
+    .catch(function (err) {
+      formError(form, err.message);
+      toast("No se pudo guardar: " + err.message, "error");
+    })
+    .then(function () { btn.disabled = false; btn.textContent = "Guardar precios"; });
+});
+
+/* ---------- clicks globales (tabs, nuevo, editar, borrar, cancelar) ---------- */
+document.addEventListener("click", function (e) {
+  var tab = e.target.closest("[data-tab]");
+  if (tab) {
+    document.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("on", b === tab); });
+    document.querySelectorAll("[data-section]").forEach(function (s) {
+      s.hidden = s.getAttribute("data-section") !== tab.getAttribute("data-tab");
+    });
+    return;
+  }
+  var nw = e.target.closest("[data-new]");
+  if (nw) { openForm(nw.getAttribute("data-new"), null); return; }
+  var cancel = e.target.closest("[data-cancel]");
+  if (cancel) { closeForm(cancel.getAttribute("data-cancel")); toast("Edición cancelada, sin cambios."); return; }
+  var edit = e.target.closest("[data-edit]");
+  if (edit) {
+    var entity = edit.getAttribute("data-edit");
+    var item = content[entity].filter(function (x) { return String(x.id) === edit.getAttribute("data-id"); })[0];
+    if (item) openForm(entity, item);
+    return;
+  }
+  var del = e.target.closest("[data-del]");
+  if (del) {
+    var dEntity = del.getAttribute("data-del");
+    var name = del.getAttribute("data-name");
+    if (!window.confirm("¿Borrar “" + name + "” para siempre?\n\nDeja de verse en el sitio público enseguida. Esta acción no se puede deshacer.")) {
+      toast("Borrado cancelado.");
+      return;
+    }
+    del.disabled = true;
+    del.textContent = "Borrando…";
+    api("/api/admin/" + dEntity + "/" + encodeURIComponent(del.getAttribute("data-id")), { method: "DELETE" })
+      .then(function () {
+        toast(ENTITY_LABEL[dEntity] + " borrada: “" + name + "”.", "warn");
+        if (String(editing[dEntity]) === del.getAttribute("data-id")) closeForm(dEntity);
+        return loadContent();
+      })
+      .catch(function (err) {
+        del.disabled = false;
+        del.textContent = "Borrar";
+        toast("No se pudo borrar: " + err.message, "error");
+      });
+  }
+});
+
+/* ---------- sesión ---------- */
+$("login-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var errBox = $("login-error");
+  errBox.hidden = true;
+  var btn = $("login-btn");
+  btn.disabled = true; btn.textContent = "Entrando…";
+  api("/api/admin/login", {
+    method: "POST",
+    body: JSON.stringify({ username: val("login-user"), password: $("login-pass").value })
+  }).then(function () {
+    $("login-pass").value = "";
+    showPanel();
+    toast("Sesión iniciada. Bienvenido al panel.");
+    return loadContent();
+  }).catch(function (err) {
+    errBox.textContent = err.message;
+    errBox.hidden = false;
+    toast(err.message, "error");
+  }).then(function () {
+    btn.disabled = false; btn.textContent = "Entrar al panel";
+  });
+});
+$("logout").addEventListener("click", function () {
+  api("/api/admin/logout", { method: "POST", body: "{}" })
+    .catch(function () {})
+    .then(function () { showLogin(); toast("Sesión cerrada."); });
+});
+
+api("/api/admin/me").then(function (me) {
+  if (!me.loginEnabled) {
+    $("login-disabled").hidden = false;
+    $("login-btn").disabled = true;
+  }
+  if (me.authenticated) {
+    showPanel();
+    return loadContent();
+  }
+  showLogin();
+}).catch(function () { showLogin(); });
+</script>
+</body>
+</html>

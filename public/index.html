@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>MiraMais — Descontos reais nas empresas da tua cidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a33; --navy2:#0a2a52; --navy3:#103a6e;
+  --green:#2ee66b; --green-dark:#0d9b45; --green-soft:#e2fbe9;
+  --orange:#ff6b1a; --orange-dark:#e04e00; --orange-soft:#fff1e8;
+  --bg:#edf2f7; --card:#ffffff; --ink:#12263d; --muted:#5b6f84; --line:#dce5ee;
+  --radius:18px;
+  --shadow:0 10px 28px rgba(7,26,51,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Public Sans",system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(560px 380px at 12% -6%, rgba(46,230,107,.20), transparent 60%),
+    radial-gradient(640px 460px at 105% 8%, rgba(16,58,110,.55), transparent 62%),
+    var(--navy);
+  min-height:100dvh;
+}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
+
+/* ---------- app shell ---------- */
+.app{
+  max-width:560px;margin:0 auto;min-height:100dvh;background:var(--bg);
+  position:relative;display:flex;flex-direction:column;
+  box-shadow:0 0 70px rgba(0,0,0,.45);
+}
+@media(min-width:640px){.app{border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08)}}
+main{flex:1;padding-bottom:118px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.active{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- header ---------- */
+header{
+  background:
+    radial-gradient(420px 240px at 92% -30%, rgba(46,230,107,.35), transparent 60%),
+    linear-gradient(160deg,var(--navy3),var(--navy) 62%);
+  color:#fff;padding:22px 20px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;inset:auto -70px -120px auto;width:230px;height:230px;border:26px solid rgba(46,230,107,.13);border-radius:50%}
+.toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative;z-index:1}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.5rem,11vw,3.4rem);line-height:.95;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo .mais{color:var(--green)}
+.seal{
+  flex:none;width:52px;height:52px;background:var(--green);color:var(--navy);
+  display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;
+  clip-path:polygon(50% 0,61% 9%,74% 4%,79% 16%,92% 15%,92% 28%,100% 37%,94% 48%,100% 60%,90% 67%,93% 80%,81% 83%,81% 96%,68% 93%,59% 100%,50% 91%,40% 100%,31% 92%,19% 96%,18% 83%,6% 80%,9% 67%,0 59%,6% 48%,0 36%,9% 28%,8% 15%,21% 15%,25% 3%,38% 8%);
+  transform:rotate(-10deg);
+}
+.tagline{margin:8px 0 0;font-size:1.02rem;font-weight:600;color:#cfe3f5;max-width:34ch;position:relative;z-index:1}
+.lang{display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;flex:none}
+.lang button{min-width:46px;min-height:38px;border-radius:999px;font-weight:800;font-size:.85rem;color:#cfe3f5;padding:0 12px}
+.lang button.on{background:var(--green);color:var(--navy)}
+.search{
+  margin-top:20px;position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  background:#fff;border-radius:999px;padding:6px 8px 6px 18px;box-shadow:var(--shadow);
+}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:1rem;color:var(--ink);background:none;min-height:40px}
+.search input::placeholder{color:#8aa0b5}
+.search .go{background:var(--navy);color:#fff;font-weight:800;border-radius:999px;min-height:42px;padding:0 18px}
+.search .go:active{background:var(--navy3)}
+
+/* ---------- sections ---------- */
+section{padding:22px 20px 4px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0;letter-spacing:-.01em}
+.sec-note{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0;font-weight:700;font-size:.86rem;color:var(--ink);min-height:44px}
+.cat .bubble{
+  width:58px;height:58px;border-radius:50%;background:var(--card);border:2px solid var(--line);
+  display:grid;place-items:center;color:var(--navy2);transition:background .15s,border-color .15s,color .15s,transform .15s;
+}
+.cat:active .bubble{transform:scale(.94)}
+.cat.on .bubble{background:var(--navy);border-color:var(--navy);color:var(--green)}
+.cat.on{color:var(--navy)}
+
+/* flash / queima */
+.flash{
+  margin:22px 16px 4px;border-radius:24px;padding:20px 18px 18px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(360px 220px at 100% -20%, rgba(255,255,255,.28), transparent 55%),
+             linear-gradient(150deg,#ff8a2a,var(--orange) 45%,var(--orange-dark));
+  box-shadow:0 16px 34px rgba(224,78,0,.35);
+}
+.flash .sec-head{margin-bottom:4px}
+.flash h2{display:flex;align-items:center;gap:9px;color:#fff}
+.flash .until{font-size:.9rem;font-weight:600;color:#ffe7d6;margin:0 0 14px}
+.count{display:inline-flex;gap:6px;align-items:center;background:rgba(7,26,51,.28);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.promo{background:#fff;color:var(--ink);border-radius:16px;padding:14px;margin-top:12px;display:flex;gap:14px;align-items:center}
+.promo .thumb{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.promo h3{margin:0 0 2px;font-size:1rem;line-height:1.25}
+.promo .shop{margin:0;font-size:.85rem;color:var(--muted);font-weight:600}
+.prices{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.prices .from{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:.9rem}
+.prices .to{color:var(--orange-dark);font-weight:800;font-size:1.25rem}
+.prices .off{background:var(--orange-soft);color:var(--orange-dark);font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 9px}
+.promo .side{margin-left:auto;text-align:right;flex:none}
+.stock{font-size:.8rem;font-weight:800;color:var(--orange-dark);margin:0 0 8px;line-height:1.3}
+.stock small{display:block;color:var(--muted);font-weight:600}
+.reserve{background:var(--orange);color:#fff;font-weight:800;border-radius:999px;min-height:44px;padding:0 16px}
+.reserve:active{background:var(--orange-dark)}
+.reserve[disabled]{background:#cfd9e4;color:#71859a;cursor:default}
+@media(max-width:400px){.promo{flex-wrap:wrap}.promo .side{margin-left:78px;text-align:left}}
+
+/* company cards */
+.grid{display:grid;gap:14px}
+@media(min-width:500px){.grid{grid-template-columns:1fr 1fr}}
+.biz{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  text-align:left;padding:0;width:100%;box-shadow:0 4px 16px rgba(7,26,51,.06);
+}
+.biz .cover{height:104px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}
+.biz .cover .glyph{position:absolute;right:10px;top:8px;opacity:.32}
+.biz .pct{
+  background:var(--green);color:var(--navy);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:1.15rem;border-radius:12px;padding:5px 12px;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+.biz .demo-tag{position:absolute;left:12px;top:12px;background:rgba(7,26,51,.55);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 9px;text-transform:uppercase}
+.biz .body{padding:14px 16px 16px}
+.biz h3{margin:0;font-size:1.05rem}
+.biz .meta{margin:3px 0 0;color:var(--muted);font-size:.88rem;font-weight:600}
+.biz .offer{margin:10px 0 0;font-weight:700;color:var(--green-dark);font-size:.95rem}
+.biz .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.biz .where{font-size:.82rem;color:var(--muted);font-weight:600;display:flex;gap:5px;align-items:center}
+.fav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#9db2c6;border:2px solid var(--line);background:#fff}
+.fav.on{color:#e0245e;border-color:#f6c3d4;background:#fff0f5}
+.empty{background:var(--card);border:1.5px dashed #b9c9da;border-radius:var(--radius);padding:26px 20px;text-align:center;color:var(--muted);font-weight:600}
+
+/* member card */
+.member{
+  margin:22px 20px 0;border-radius:26px;color:#fff;padding:24px 22px;position:relative;overflow:hidden;
+  background:radial-gradient(380px 260px at 105% -10%, rgba(46,230,107,.45), transparent 58%),
+             linear-gradient(155deg,var(--navy3),var(--navy) 65%);
+  box-shadow:var(--shadow);
+}
+.member .m-logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.9rem}
+.member .m-logo span{color:var(--green)}
+.member .m-sub{color:#cfe3f5;font-weight:600;font-size:.9rem;margin-top:2px}
+.member .m-flex{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.qrbox{background:#fff;border-radius:16px;padding:12px;line-height:0}
+.qrbox canvas{width:132px;height:132px}
+.member dl{margin:0;display:grid;gap:10px;font-size:.92rem}
+.member dt{color:#9fc0dd;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.member dd{margin:1px 0 0;font-weight:700}
+.member .plan-pill{display:inline-block;background:var(--green);color:var(--navy);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px;margin-top:18px}
+.how{display:grid;gap:12px}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;display:grid;place-items:center;font-size:1.05rem}
+.step h3{margin:2px 0 3px;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.plans{display:grid;gap:12px}
+@media(min-width:500px){.plans{grid-template-columns:1fr 1fr}}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+.plan.hero{border-color:var(--green);background:linear-gradient(180deg,var(--green-soft),#fff 55%)}
+.plan .p-name{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.plan.hero .p-name{color:var(--green-dark)}
+.plan .p-price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.9rem;margin:6px 0 2px;color:var(--navy)}
+.plan .p-price small{font-size:.95rem;color:var(--muted);font-family:"Public Sans",sans-serif;font-weight:700}
+.plan p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+
+/* profile */
+.profile-card{margin:22px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:center}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--green);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.4rem}
+.profile-card h3{margin:0;font-size:1.15rem}
+.profile-card p{margin:3px 0 0;color:var(--muted);font-weight:600;font-size:.9rem}
+.menu{margin:16px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.menu button,.menu .item{width:100%;display:flex;align-items:center;gap:13px;padding:15px 18px;min-height:56px;font-weight:700;text-align:left;border-top:1px solid var(--line)}
+.menu>*:first-child{border-top:0}
+.menu .item{cursor:default}
+.menu svg{color:var(--navy2);flex:none}
+.menu .val{margin-left:auto;color:var(--muted);font-weight:700;font-size:.9rem}
+.menu button:active{background:#f2f6fb}
+.dl{margin:16px 20px 0;width:calc(100% - 40px);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1rem}
+.dl:active{background:var(--navy3)}
+
+/* credit */
+.credit{padding:30px 20px 8px;text-align:center;color:var(--muted);font-size:.88rem;font-weight:700}
+.credit b{color:var(--navy2)}
+
+/* bottom nav */
+nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:40;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;border-radius:14px;font-weight:700;font-size:.8rem;color:var(--muted)}
+nav button.on{color:var(--navy)}
+nav button.on svg{color:var(--green-dark)}
+nav button:active{background:#eef4fa}
+
+/* sheet */
+.sheet-back{position:fixed;inset:0;background:rgba(7,26,51,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet-back.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:14px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:up .25s ease;max-height:88dvh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:46px;height:5px;border-radius:99px;background:#d3dee9;margin:0 auto 16px}
+.sheet .cover{height:120px;border-radius:18px;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;margin-bottom:16px}
+.sheet h3{margin:0;font-size:1.4rem;font-family:"Bricolage Grotesque",sans-serif}
+.sheet .meta{color:var(--muted);font-weight:600;margin:4px 0 0}
+.sheet .big-offer{background:var(--green-soft);border-radius:16px;padding:16px;margin:16px 0;font-weight:700;color:#0a5c2a;line-height:1.5}
+.sheet .rules{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 18px;padding-left:18px}
+.sheet .cta{width:100%;background:var(--green);color:var(--navy);font-weight:800;border-radius:999px;min-height:54px;font-size:1rem}
+.sheet .cta:active{background:#25c95a}
+.sheet .close{width:100%;min-height:48px;font-weight:700;color:var(--muted);margin-top:6px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--navy);color:#fff;font-weight:700;font-size:.92rem;
+  border-radius:18px;padding:13px 20px;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 40px);text-align:center;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:var(--orange-dark)}
+
+/* ============================================================
+   FULL RESPONSIVE — celular (app), tablet e computador
+   ============================================================ */
+:root{--gutter:clamp(16px,4.5vw,20px)}
+html,body{overflow-x:hidden;overflow-x:clip}
+img,svg,canvas{max-width:100%}
+.nav-brand{display:none}
+.logo-page{font-size:clamp(2.1rem,6vw,3rem)}
+.logo{font-size:clamp(2.5rem,11vw,4.25rem)}
+.tagline{font-size:clamp(1rem,.95rem + .4vw,1.18rem)}
+h2{font-size:clamp(1.3rem,1.12rem + 1.1vw,1.75rem);min-width:0}
+.sec-head{flex-wrap:wrap}
+.toprow>div:first-child{min-width:0}
+header{padding-inline:var(--gutter)}
+section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
+.flash{margin:clamp(20px,3.5vw,34px) var(--gutter) 4px;padding:clamp(18px,3vw,28px)}
+.member,.profile-card,.menu{
+  width:calc(100% - 2*var(--gutter));margin-inline:auto;
+}
+.member{max-width:860px;margin-top:clamp(20px,3.5vw,34px)}
+.profile-card{max-width:760px;margin-top:clamp(20px,3.5vw,34px)}
+.menu{max-width:760px}
+.dl{width:min(760px,calc(100% - 2*var(--gutter)));margin-inline:auto}
+.credit{padding-inline:var(--gutter)}
+.search{max-width:700px}
+.cats{max-width:780px;margin-inline:auto}
+.cat{min-width:0}
+.cat .bubble{width:min(68px,100%);height:auto;aspect-ratio:1}
+#flash-list,#flash-list-2{display:grid;gap:12px}
+.promo{margin-top:0;min-width:0;box-shadow:0 4px 14px rgba(7,26,51,.10)}
+.promo>div:nth-child(2){min-width:0;flex:1}
+.promo h3,.promo .shop{overflow-wrap:break-word}
+.biz{min-width:0}
+.biz .cover{height:clamp(104px,12vw,148px)}
+.biz h3,.biz .offer,.biz .meta{overflow-wrap:break-word}
+.member dl{min-width:0}
+.member dd{overflow-wrap:break-word}
+.qrbox canvas{width:min(132px,38vw);height:auto;display:block}
+.sheet{width:100%}
+
+/* ---------- telas pequenas ---------- */
+@media(max-width:420px){
+  .seal{width:44px;height:44px;font-size:.95rem}
+  .lang button{min-width:42px;padding:0 9px}
+  .search .go{padding:0 14px}
+  .cat{font-size:.8rem}
+  .promo{gap:10px;padding:12px}
+  .promo .thumb{width:56px;height:56px}
+  .member{padding:20px 18px}
+}
+@media(max-width:360px){
+  .logo{font-size:clamp(2rem,10.5vw,2.5rem)}
+  .logo-page{font-size:1.9rem}
+  .seal{width:40px;height:40px;font-size:.88rem}
+  .toprow{gap:8px}
+  .lang button{min-width:38px;min-height:36px;padding:0 7px;font-size:.8rem}
+  .search{padding-left:14px}
+  .search .go{padding:0 12px}
+  .cats{gap:4px}
+  .cat{font-size:.74rem;gap:5px}
+  .prices .to{font-size:1.1rem}
+  .reserve{padding:0 12px}
+  .step{padding:14px}
+  .profile-card{padding:16px;gap:12px}
+  .avatar{width:56px;height:56px}
+  .menu button,.menu .item{padding-inline:14px}
+}
+
+/* ---------- tablet ---------- */
+@media(min-width:640px){
+  :root{--gutter:clamp(24px,4vw,40px)}
+  .app{max-width:960px}
+  header{margin:24px var(--gutter) 0;border-radius:32px;padding:30px 34px 36px}
+  .seal{width:58px;height:58px}
+  .search input{min-height:46px}
+  .search .go{min-height:48px;padding:0 24px}
+  .grid{gap:18px}
+  .plans{gap:16px}
+  .flash{border-radius:28px}
+  .member{padding:30px 32px}
+  /* navegação inferior vira pílula flutuante */
+  nav{
+    width:min(620px,calc(100vw - 32px));max-width:620px;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 18px 40px rgba(7,26,51,.22);padding:8px;
+  }
+  main{padding-bottom:136px}
+  /* detalhe da empresa vira modal central */
+  .sheet-back{align-items:center;padding:24px}
+  .sheet{max-width:600px;border-radius:26px;max-height:calc(100dvh - 48px)}
+}
+@media(min-width:820px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  #flash-list,#flash-list-2{grid-template-columns:1fr 1fr;gap:14px}
+  .promo{padding:16px}
+}
+@media(min-width:900px){
+  .how{grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{flex-direction:column;gap:12px;padding:20px}
+}
+
+/* ---------- computador: barra lateral + conteúdo amplo ---------- */
+@media(min-width:1024px){
+  :root{--gutter:clamp(32px,3.5vw,48px)}
+  .app{
+    width:min(1280px,calc(100vw - 248px));max-width:1280px;
+    margin:0 0 0 calc(248px + max(0px,(100vw - 248px - 1280px)/2));
+  }
+  main{padding-bottom:56px}
+  header{margin-top:32px;padding:40px 46px 44px;border-radius:36px}
+  .tagline{max-width:44ch}
+  .search{max-width:720px}
+  .cats{max-width:860px}
+  .cat{font-size:.95rem}
+  .grid{gap:20px}
+  .plans{max-width:920px;margin-inline:auto}
+  .member .m-flex{gap:30px}
+  .qrbox canvas{width:148px}
+  .profile-card,.menu,.dl{max-width:820px}
+  .dl{width:min(820px,calc(100% - 2*var(--gutter)))}
+  .credit{padding-top:38px}
+  /* navegação lateral */
+  nav{
+    left:0;right:auto;top:0;bottom:0;transform:none;
+    width:248px;max-width:248px;height:100dvh;
+    display:flex;flex-direction:column;gap:6px;justify-content:flex-start;
+    padding:30px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,var(--navy2),var(--navy) 55%);
+    border:0;border-right:1px solid rgba(255,255,255,.08);
+    border-radius:0;box-shadow:none;backdrop-filter:none;
+  }
+  .nav-brand{display:block;padding:2px 10px 26px}
+  .nav-logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;line-height:1;color:#fff;letter-spacing:-.02em}
+  .nav-logo .mais{color:var(--green)}
+  .nav-brand p{margin:8px 0 0;color:#9fc0dd;font-size:.88rem;font-weight:600;line-height:1.45}
+  nav button{
+    flex-direction:row;justify-content:flex-start;gap:13px;
+    min-height:54px;padding:0 16px;border-radius:14px;
+    font-size:1rem;color:#cfe3f5;text-align:left;
+  }
+  nav button.on{background:var(--green);color:var(--navy)}
+  nav button.on svg{color:var(--navy)}
+  .toast{left:calc(50% + 124px);bottom:36px}
+  .sheet-back{left:248px}
+}
+@media(hover:hover) and (min-width:1024px){
+  .biz{transition:transform .18s ease,box-shadow .18s ease}
+  .biz:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(7,26,51,.14)}
+  .cat .bubble{transition:background .15s,border-color .15s,color .15s}
+  .cat:hover .bubble{border-color:var(--green-dark)}
+  nav button{transition:background .15s,color .15s}
+  nav button:not(.on):hover{background:rgba(255,255,255,.09);color:#fff}
+  .reserve:not([disabled]):hover{background:var(--orange-dark)}
+  .fav:hover{border-color:#f0a8c0;color:#e0245e}
+  .dl:hover{background:var(--navy3)}
+  .search .go:hover{background:var(--navy3)}
+}
+@media(prefers-reduced-motion:reduce){
+  .biz,.cat .bubble,nav button{transition:none}
+  .biz:hover{transform:none}
+}
+
+/* ---------- telas bem largas ---------- */
+@media(min-width:1280px){
+  html{font-size:17px}
+}
+@media(min-width:1400px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1440px){
+  #flash-list,#flash-list-2{grid-template-columns:repeat(3,1fr)}
+  .promo{padding:18px}
+}
+
+/* cartão de queima: texto com largura útil em qualquer tela;
+   estoque + reservar numa faixa própria embaixo */
+.promo{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"thumb text" "side side";
+  align-items:center;column-gap:14px;row-gap:12px;
+}
+.promo .thumb{grid-area:thumb;align-self:start}
+.promo>div:nth-child(2){grid-area:text;min-width:0}
+.promo h3,.promo .shop{overflow-wrap:normal}
+.promo .side{
+  grid-area:side;margin-left:0;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid var(--line);padding-top:12px;
+}
+.promo .stock{margin:0}
+.promo .stock small{display:inline;margin-left:4px}
+.promo .reserve{margin-left:auto;flex:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= INÍCIO ================= -->
+  <div class="screen active" id="screen-home">
+    <header>
+      <div class="toprow">
+        <div>
+          <div class="logo"><span><span data-i18n="brandA">Mira</span><span class="mais" data-i18n="brandB">Mais</span></span><span class="seal" aria-hidden="true">%</span></div>
+          <p class="tagline" data-i18n="tagline">Descontos reais nas empresas da tua cidade</p>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma / Idioma">
+          <button id="lang-pt" class="on" type="button">PT</button>
+          <button id="lang-es" type="button">ES</button>
+        </div>
+      </div>
+      <form class="search" id="search-form">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search-input" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Busca empresa, comida, desconto…">
+        <button class="go" type="submit" data-i18n="searchBtn">Buscar</button>
+      </form>
+    </header>
+
+    <main>
+      <section aria-label="Categorias">
+        <div class="cats" id="cats"></div>
+      </section>
+
+      <div class="flash">
+        <div class="sec-head">
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+            <span data-i18n="flashTitle">Queima de estoque da semana</span>
+          </h2>
+        </div>
+        <p class="until"><span data-i18n="flashUntil">Preço de verdade, quantidade limitada.</span>
+          <span class="count"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="countdown">—</span></span>
+        </p>
+        <div id="flash-list"></div>
+      </div>
+
+      <section>
+        <div class="sec-head">
+          <h2 data-i18n="bizTitle">Empresas do clube</h2>
+          <span class="sec-note" data-i18n="demoNote">Demonstração</span>
+        </div>
+        <div class="grid" id="biz-grid"></div>
+        <div class="empty" id="biz-empty" hidden data-i18n="empty">Nada por aqui com essa busca. Tenta outro nome ou categoria.</div>
+      </section>
+
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+    </main>
+  </div>
+
+  <!-- ================= OFERTAS ================= -->
+  <div class="screen" id="screen-offers">
+    <header>
+      <div class="toprow">
+        <div>
+          <div class="logo logo-page"><span data-i18n="offersTitle">Ofertas</span></div>
+          <p class="tagline" data-i18n="offersSub">Todos os descontos ativos do clube, num lugar só.</p>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma / Idioma">
+          <button class="lang-pt on" type="button">PT</button>
+          <button class="lang-es" type="button">ES</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="sec-head">
+          <h2 data-i18n="flashTitle">Queima de estoque da semana</h2>
+          <span class="sec-note" data-i18n="demoNote">Demonstração</span>
+        </div>
+        <div id="flash-list-2"></div>
+      </section>
+      <section>
+        <div class="sec-head"><h2 data-i18n="allOffers">Descontos de sempre</h2></div>
+        <div class="grid" id="offers-grid"></div>
+      </section>
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+    </main>
+  </div>
+
+  <!-- ================= CLUBE ================= -->
+  <div class="screen" id="screen-club">
+    <header>
+      <div class="toprow">
+        <div>
+          <div class="logo logo-page"><span data-i18n="clubTitle">Meu clube</span></div>
+          <p class="tagline" data-i18n="clubSub">Mostra o cartão na loja e o desconto entra na hora.</p>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma / Idioma">
+          <button class="lang-pt on" type="button">PT</button>
+          <button class="lang-es" type="button">ES</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="member">
+        <div class="m-logo"><span data-i18n="brandA">Mira</span><span data-i18n="brandB">Mais</span></div>
+        <div class="m-sub" data-i18n="memberCard">Cartão de membro · demonstração</div>
+        <div class="m-flex">
+          <div class="qrbox"><canvas id="qr" width="264" height="264" aria-label="QR code de demonstração"></canvas></div>
+          <dl>
+            <div><dt data-i18n="memberName">Membro</dt><dd>Maiko M.</dd></div>
+            <div><dt data-i18n="memberSince">Membro desde</dt><dd data-i18n="memberSinceVal">dezembro de 2026</dd></div>
+            <div><dt data-i18n="memberCity">Cidade</dt><dd>Sant'Ana do Livramento · Rivera</dd></div>
+          </dl>
+        </div>
+        <span class="plan-pill" data-i18n="founderPill">Plano Fundador ativo</span>
+      </div>
+
+      <section>
+        <div class="sec-head"><h2 data-i18n="howTitle">Como funciona</h2></div>
+        <div class="how">
+          <div class="step"><span class="n">1</span><div><h3 data-i18n="step1t">Escolhe a oferta</h3><p data-i18n="step1p">Busca pela empresa ou navega pelas categorias e vê o desconto antes de sair de casa.</p></div></div>
+          <div class="step"><span class="n">2</span><div><h3 data-i18n="step2t">Mostra o cartão</h3><p data-i18n="step2p">Na loja, abre esta tela e mostra o QR. A empresa lê o código e confirma teu plano.</p></div></div>
+          <div class="step"><span class="n">3</span><div><h3 data-i18n="step3t">Paga menos</h3><p data-i18n="step3p">O desconto entra direto na conta. Sem cupom de papel, sem letra miúda.</p></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2 data-i18n="plansTitle">Planos</h2></div>
+        <div class="plans">
+          <div class="plan hero">
+            <div class="p-name" data-i18n="planFounder">Fundador · primeiros 100</div>
+            <div class="p-price"><span data-price="founder">R$ 11,50</span><small data-i18n="perMonth">/mês</small></div>
+            <p data-i18n="planFounderP">Preço travado pra quem entra no começo. Anual: paga 10 meses, usa 12.</p>
+          </div>
+          <div class="plan">
+            <div class="p-name" data-i18n="planRegular">Regular</div>
+            <div class="p-price"><span data-price="regular">R$ 14,70</span><small data-i18n="perMonth">/mês</small></div>
+            <p data-i18n="planRegularP">Depois dos 100 fundadores. Anual: paga 10 meses, usa 12.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+    </main>
+  </div>
+
+  <!-- ================= PERFIL ================= -->
+  <div class="screen" id="screen-profile">
+    <header>
+      <div class="toprow">
+        <div>
+          <div class="logo logo-page"><span data-i18n="profileTitle">Perfil</span></div>
+          <p class="tagline" data-i18n="profileSub">Teus dados, favoritos e ajustes.</p>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma / Idioma">
+          <button class="lang-pt on" type="button">PT</button>
+          <button class="lang-es" type="button">ES</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div>
+          <h3>Maiko M.</h3>
+          <p data-i18n="profileMeta">Plano Fundador · Sant'Ana do Livramento / Rivera</p>
+        </div>
+      </div>
+
+      <div class="menu">
+        <div class="item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>
+          <span data-i18n="favs">Empresas favoritas</span><span class="val" id="fav-count">0</span>
+        </div>
+        <div class="item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+          <span data-i18n="reserved">Queimas reservadas</span><span class="val" id="res-count">0</span>
+        </div>
+        <button type="button" id="menu-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+          <span data-i18n="myCard">Meu cartão de membro</span><span class="val">›</span>
+        </button>
+        <button type="button" id="menu-offers">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="seeOffers">Ver ofertas da semana</span><span class="val">›</span>
+        </button>
+      </div>
+
+      <button class="dl" type="button" id="download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+        <span data-i18n="download">Baixar este HTML</span>
+      </button>
+
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+    </main>
+  </div>
+
+  <!-- ================= NAV ================= -->
+  <nav aria-label="Principal">
+    <div class="nav-brand" aria-hidden="true">
+      <div class="nav-logo"><span data-i18n="brandA">Mira</span><span class="mais" data-i18n="brandB">Mais</span></div>
+      <p data-i18n="tagline">Descontos reais nas empresas da tua cidade</p>
+    </div>
+    <button type="button" class="on" data-nav="home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+      <span data-i18n="navHome">Início</span>
+    </button>
+    <button type="button" data-nav="offers">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="navOffers">Ofertas</span>
+    </button>
+    <button type="button" data-nav="club">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+      <span data-i18n="navClub">Clube</span>
+    </button>
+    <button type="button" data-nav="profile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+      <span data-i18n="navProfile">Perfil</span>
+    </button>
+  </nav>
+</div>
+
+<!-- sheet de detalhe -->
+<div class="sheet-back" id="sheet-back" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+  <div class="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="cover" id="sheet-cover"><span class="pct" id="sheet-pct" style="background:var(--green);color:var(--navy);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;border-radius:12px;padding:6px 14px;transform:rotate(-3deg)"></span></div>
+    <h3 id="sheet-name"></h3>
+    <p class="meta" id="sheet-meta"></p>
+    <div class="big-offer" id="sheet-offer"></div>
+    <ul class="rules" id="sheet-rules"></ul>
+    <button class="cta" type="button" id="sheet-cta" data-i18n="showCard">Mostrar meu cartão na loja</button>
+    <button class="close" type="button" id="sheet-close" data-i18n="close">Fechar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= dados de demonstração ================= */
+var CATS = [
+  {id:"comer",   pt:"Comer",   es:"Comer",   icon:'<path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 3v18M17 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 .8 3 2.5 3v9"/>'},
+  {id:"comprar", pt:"Comprar", es:"Comprar", icon:'<path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>'},
+  {id:"beleza",  pt:"Beleza",  es:"Belleza", icon:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/>'},
+  {id:"treino",  pt:"Treino",  es:"Entrenar",icon:'<path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/>'},
+  {id:"mais",    pt:"Mais",    es:"Más",     icon:'<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>'}
+];
+
+var BIZ = [
+  {id:1, cat:"comer",   pct:20, color:"linear-gradient(140deg,#123f74,#071a33)", glyph:"M5 3v7a2 2 0 0 0 4 0V3M7 3v18M17 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 .8 3 2.5 3v9",
+   name:{pt:"Burger da Fronteira",es:"Burger de la Frontera"}, kind:{pt:"Hamburgueria",es:"Hamburguesería"}, city:"Rivera",
+   offer:{pt:"20% em todos os combos, de segunda a quinta.",es:"20% en todos los combos, de lunes a jueves."}},
+  {id:2, cat:"comer",   pct:15, color:"linear-gradient(140deg,#0d6e3f,#07331d)", glyph:"M12 3a9 9 0 1 0 9 9M12 3v9l6.5-6.5M12 3a9 9 0 0 1 9 9h-9",
+   name:{pt:"Pizzaria Boa Praça",es:"Pizzería Buena Plaza"}, kind:{pt:"Pizzaria",es:"Pizzería"}, city:"Sant'Ana do Livramento",
+   offer:{pt:"15% na pizza família + refri grátis no salão.",es:"15% en la pizza familiar + refresco gratis en el local."}},
+  {id:3, cat:"comprar", pct:25, color:"linear-gradient(140deg,#5b2a86,#241040)", glyph:"M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8ZM8.5 10V6.5a3.5 3.5 0 0 1 7 0V10",
+   name:{pt:"Loja Vitrine Sul",es:"Tienda Vitrina Sur"}, kind:{pt:"Moda e calçados",es:"Moda y calzado"}, city:"Rivera",
+   offer:{pt:"25% em peças selecionadas, todo mês.",es:"25% en prendas seleccionadas, todo el mes."}},
+  {id:4, cat:"beleza",  pct:30, color:"linear-gradient(140deg,#a4135c,#4a0a2c)", glyph:"M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm2.5-7.2L20 19M8.5 16.2 20 5",
+   name:{pt:"Studio Corte Certo",es:"Studio Corte Justo"}, kind:{pt:"Barbearia e salão",es:"Barbería y salón"}, city:"Sant'Ana do Livramento",
+   offer:{pt:"30% no corte de terça a quinta, com hora marcada.",es:"30% en el corte de martes a jueves, con cita."}},
+  {id:5, cat:"treino",  pct:40, color:"linear-gradient(140deg,#0b6e8c,#05303f)", glyph:"M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10",
+   name:{pt:"Academia Corpo Livre",es:"Gimnasio Cuerpo Libre"}, kind:{pt:"Academia",es:"Gimnasio"}, city:"Rivera",
+   offer:{pt:"40% na primeira mensalidade e matrícula grátis.",es:"40% en la primera mensualidad y matrícula gratis."}},
+  {id:6, cat:"mais",    pct:10, color:"linear-gradient(140deg,#0d7a52,#063d29)", glyph:"M12 4v16M4 12h16",
+   name:{pt:"Farmácia Saúde Já",es:"Farmacia Salud Ya"}, kind:{pt:"Farmácia",es:"Farmacia"}, city:"Sant'Ana do Livramento",
+   offer:{pt:"10% em perfumaria e higiene, todo dia.",es:"10% en perfumería e higiene, todos los días."}},
+  {id:7, cat:"mais",    pct:20, color:"linear-gradient(140deg,#8c5a0b,#3f2805)", glyph:"M7 10a2.2 2.2 0 1 0 0-4.4A2.2 2.2 0 0 0 7 10Zm10 0a2.2 2.2 0 1 0 0-4.4A2.2 2.2 0 0 0 17 10ZM12 8a2.4 2.4 0 1 0 0-4.8A2.4 2.4 0 0 0 12 8Zm0 4c3 0 5.5 2.2 5.5 4.7 0 1.9-1.6 3.3-3.7 3.3-1 0-1.2-.3-1.8-.3s-.8.3-1.8.3c-2.1 0-3.7-1.4-3.7-3.3C6.5 14.2 9 12 12 12Z",
+   name:{pt:"Pet Amigo Fiel",es:"Pet Amigo Fiel"}, kind:{pt:"Pet shop",es:"Pet shop"}, city:"Rivera",
+   offer:{pt:"20% no banho e tosa de segunda a quarta.",es:"20% en baño y corte de lunes a miércoles."}},
+  {id:8, cat:"comprar", pct:35, color:"linear-gradient(140deg,#274b8f,#0d1f42)", glyph:"M3 12c2.5-3.5 5.5-5 9-5s6.5 1.5 9 5c-2.5 3.5-5.5 5-9 5s-6.5-1.5-9-5Zm9 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+   name:{pt:"Ótica Olhar Claro",es:"Óptica Mirada Clara"}, kind:{pt:"Ótica",es:"Óptica"}, city:"Sant'Ana do Livramento",
+   offer:{pt:"35% em armações selecionadas na compra da lente.",es:"35% en armazones seleccionados con la compra del lente."}}
+];
+
+var FLASH = [
+  {id:"f1", qty:7,  color:"linear-gradient(140deg,#5b2a86,#241040)", glyph:"M4 16c4-1 7-3.5 9-7l2 3 5 1.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1Z",
+   title:{pt:"Tênis de corrida (pares selecionados)",es:"Zapatillas de correr (pares seleccionados)"},
+   shop:{pt:"Loja Vitrine Sul · Rivera",es:"Tienda Vitrina Sur · Rivera"},
+   from:{pt:399.90,es:3290}, to:{pt:239.90,es:1990}},
+  {id:"f2", qty:12, color:"linear-gradient(140deg,#0d6e3f,#07331d)", glyph:"M12 3a9 9 0 1 0 9 9M12 3v9l6.5-6.5M12 3a9 9 0 0 1 9 9h-9",
+   title:{pt:"Pizza família + borda recheada",es:"Pizza familiar + borde relleno"},
+   shop:{pt:"Pizzaria Boa Praça · Livramento",es:"Pizzería Buena Plaza · Livramento"},
+   from:{pt:89.90,es:740}, to:{pt:54.90,es:450}},
+  {id:"f3", qty:5,  color:"linear-gradient(140deg,#a4135c,#4a0a2c)", glyph:"M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm2.5-7.2L20 19M8.5 16.2 20 5",
+   title:{pt:"Corte + barba completa",es:"Corte + barba completa"},
+   shop:{pt:"Studio Corte Certo · Livramento",es:"Studio Corte Justo · Livramento"},
+   from:{pt:70,es:580}, to:{pt:39.90,es:330}}
+];
+
+var I18N = {
+  pt:{
+    brandA:"Mira", brandB:"Mais",
+    tagline:"Descontos reais nas empresas da tua cidade",
+    searchPh:"Busca empresa, comida, desconto…", searchBtn:"Buscar",
+    flashTitle:"Queima de estoque da semana",
+    flashUntil:"Preço de verdade, quantidade limitada. Termina domingo, 23h59.",
+    bizTitle:"Empresas do clube", demoNote:"Demonstração", demo:"Demo",
+    empty:"Nada por aqui com essa busca. Tenta outro nome ou categoria.",
+    left:"restam", units:"unidades", reserve:"Reservar", reservedBtn:"Reservado ✓",
+    offersTitle:"Ofertas", offersSub:"Todos os descontos ativos do clube, num lugar só.",
+    allOffers:"Descontos de sempre",
+    clubTitle:"Meu clube", clubSub:"Mostra o cartão na loja e o desconto entra na hora.",
+    memberCard:"Cartão de membro · demonstração", memberName:"Membro",
+    memberSince:"Membro desde", memberSinceVal:"dezembro de 2026", memberCity:"Cidade",
+    founderPill:"Plano Fundador ativo",
+    howTitle:"Como funciona",
+    step1t:"Escolhe a oferta", step1p:"Busca pela empresa ou navega pelas categorias e vê o desconto antes de sair de casa.",
+    step2t:"Mostra o cartão", step2p:"Na loja, abre esta tela e mostra o QR. A empresa lê o código e confirma teu plano.",
+    step3t:"Paga menos", step3p:"O desconto entra direto na conta. Sem cupom de papel, sem letra miúda.",
+    plansTitle:"Planos", planFounder:"Fundador · primeiros 100", planRegular:"Regular", perMonth:"/mês",
+    planFounderP:"Preço travado pra quem entra no começo. Anual: paga 10 meses, usa 12.",
+    planRegularP:"Depois dos 100 fundadores. Anual: paga 10 meses, usa 12.",
+    profileTitle:"Perfil", profileSub:"Teus dados, favoritos e ajustes.",
+    profileMeta:"Plano Fundador · Sant'Ana do Livramento / Rivera",
+    favs:"Empresas favoritas", reserved:"Queimas reservadas",
+    myCard:"Meu cartão de membro", seeOffers:"Ver ofertas da semana",
+    download:"Baixar este HTML",
+    navHome:"Início", navOffers:"Ofertas", navClub:"Clube", navProfile:"Perfil",
+    credit:"App produzido pela",
+    showCard:"Mostrar meu cartão na loja", close:"Fechar",
+    rules:["Mostra o cartão MiraMais antes de fechar a conta.","Desconto válido pra membros com plano ativo.","Empresa e oferta de demonstração nesta versão."],
+    toastReserved:"Reservado! Mostra teu cartão na loja pra retirar.",
+    toastSoldOut:"Acabou! Essa queima já esgotou.",
+    toastFavOn:"Favoritado. A gente te avisa das novidades dela.",
+    toastFavOff:"Removido dos favoritos.",
+    toastDl:"Baixando o arquivo HTML completo.",
+    endsIn:"termina em", day:"d", favLabel:"Favoritar"
+  },
+  es:{
+    brandA:"Mira", brandB:"Más",
+    tagline:"Descuentos reales en los comercios de tu ciudad",
+    searchPh:"Buscá comercio, comida, descuento…", searchBtn:"Buscar",
+    flashTitle:"Liquidación de stock de la semana",
+    flashUntil:"Precio real, cantidad limitada. Termina el domingo, 23:59.",
+    bizTitle:"Comercios del club", demoNote:"Demostración", demo:"Demo",
+    empty:"Nada por acá con esa búsqueda. Probá otro nombre o categoría.",
+    left:"quedan", units:"unidades", reserve:"Reservar", reservedBtn:"Reservado ✓",
+    offersTitle:"Ofertas", offersSub:"Todos los descuentos activos del club, en un solo lugar.",
+    allOffers:"Descuentos de siempre",
+    clubTitle:"Mi club", clubSub:"Mostrá la tarjeta en el comercio y el descuento entra al instante.",
+    memberCard:"Tarjeta de miembro · demostración", memberName:"Miembro",
+    memberSince:"Miembro desde", memberSinceVal:"diciembre de 2026", memberCity:"Ciudad",
+    founderPill:"Plan Fundador activo",
+    howTitle:"Cómo funciona",
+    step1t:"Elegí la oferta", step1p:"Buscá el comercio o navegá por las categorías y mirá el descuento antes de salir de casa.",
+    step2t:"Mostrá la tarjeta", step2p:"En el comercio, abrí esta pantalla y mostrá el QR. El comercio lee el código y confirma tu plan.",
+    step3t:"Pagá menos", step3p:"El descuento entra directo en la cuenta. Sin cupón de papel, sin letra chica.",
+    plansTitle:"Planes", planFounder:"Fundador · primeros 100", planRegular:"Regular", perMonth:"/mes",
+    planFounderP:"Precio congelado para los que entran al principio. Anual: pagás 10 meses, usás 12.",
+    planRegularP:"Después de los 100 fundadores. Anual: pagás 10 meses, usás 12.",
+    profileTitle:"Perfil", profileSub:"Tus datos, favoritos y ajustes.",
+    profileMeta:"Plan Fundador · Sant'Ana do Livramento / Rivera",
+    favs:"Comercios favoritos", reserved:"Liquidaciones reservadas",
+    myCard:"Mi tarjeta de miembro", seeOffers:"Ver ofertas de la semana",
+    download:"Descargar este HTML",
+    navHome:"Inicio", navOffers:"Ofertas", navClub:"Club", navProfile:"Perfil",
+    credit:"App producida por",
+    showCard:"Mostrar mi tarjeta en el comercio", close:"Cerrar",
+    rules:["Mostrá la tarjeta MiraMás antes de cerrar la cuenta.","Descuento válido para miembros con plan activo.","Comercio y oferta de demostración en esta versión."],
+    toastReserved:"¡Reservado! Mostrá tu tarjeta en el comercio para retirar.",
+    toastSoldOut:"¡Se agotó! Esta liquidación ya no tiene stock.",
+    toastFavOn:"Favorito guardado. Te avisamos de sus novedades.",
+    toastFavOff:"Quitado de favoritos.",
+    toastDl:"Descargando el archivo HTML completo.",
+    endsIn:"termina en", day:"d", favLabel:"Marcar favorito"
+  }
+};
+var PRICES = { pt:{founder:"R$ 11,50", regular:"R$ 14,70"}, es:{founder:"$U 95", regular:"$U 120"} };
+
+/* ================= estado ================= */
+var lang = "pt", activeCat = null, query = "";
+var favs = {}, reserved = {};
+function t(k){ return I18N[lang][k]; }
+function money(v){
+  if(lang==="pt") return "R$ " + v.toFixed(2).replace(".",",");
+  return "$U " + Math.round(v).toLocaleString("es-UY");
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function icon(path,size){ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'; }
+
+/* ================= render ================= */
+function renderCats(){
+  document.getElementById("cats").innerHTML = CATS.map(function(c){
+    return '<button type="button" class="cat'+(activeCat===c.id?" on":"")+'" data-cat="'+c.id+'" aria-pressed="'+(activeCat===c.id)+'">'
+      + '<span class="bubble"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+c.icon+'</svg></span>'
+      + esc(c[lang]) + '</button>';
+  }).join("");
+}
+function bizCard(b){
+  var fav = !!favs[b.id];
+  return '<article class="biz" data-biz="'+b.id+'" role="button" tabindex="0" aria-label="'+esc(b.name[lang])+'">'
+    + '<div class="cover" style="background:'+b.color+'">'
+    +   '<span class="demo-tag">'+t("demo")+'</span>'
+    +   '<span class="glyph">'+icon(b.glyph,64)+'</span>'
+    +   '<span class="pct">-'+b.pct+'%</span>'
+    + '</div>'
+    + '<div class="body"><h3>'+esc(b.name[lang])+'</h3>'
+    + '<p class="meta">'+esc(b.kind[lang])+'</p>'
+    + '<p class="offer">'+esc(b.offer[lang])+'</p>'
+    + '<div class="row"><span class="where">'
+    +   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>'
+    +   esc(b.city)+'</span>'
+    + '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+b.id+'" aria-pressed="'+fav+'" aria-label="'+t("favLabel")+' '+esc(b.name[lang])+'">'
+    +   '<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>'
+    + '</button></div></div></article>';
+}
+function filteredBiz(){
+  var q = query.trim().toLowerCase();
+  return BIZ.filter(function(b){
+    if(activeCat && b.cat!==activeCat) return false;
+    if(!q) return true;
+    var hay = (b.name.pt+" "+b.name.es+" "+b.kind.pt+" "+b.kind.es+" "+b.city+" "+b.offer.pt+" "+b.offer.es).toLowerCase();
+    return hay.indexOf(q)>-1;
+  });
+}
+function renderBiz(){
+  var list = filteredBiz();
+  document.getElementById("biz-grid").innerHTML = list.map(bizCard).join("");
+  document.getElementById("biz-empty").hidden = list.length>0;
+  document.getElementById("offers-grid").innerHTML = BIZ.map(bizCard).join("");
+}
+function flashCard(f){
+  var off = Math.round((1 - f.to[lang]/f.from[lang])*100);
+  var isRes = !!reserved[f.id];
+  var qty = f.qty - (isRes?1:0);
+  return '<article class="promo">'
+    + '<span class="thumb" style="background:'+f.color+'">'+icon(f.glyph,32)+'</span>'
+    + '<div><h3>'+esc(f.title[lang])+'</h3><p class="shop">'+esc(f.shop[lang])+' · '+t("demo")+'</p>'
+    + '<div class="prices"><span class="from">'+money(f.from[lang])+'</span><span class="to">'+money(f.to[lang])+'</span><span class="off">-'+off+'%</span></div></div>'
+    + '<div class="side"><p class="stock">'+t("left")+' '+qty+'<small>'+t("units")+'</small></p>'
+    + '<button type="button" class="reserve" data-reserve="'+f.id+'"'+((isRes||qty<=0)?" disabled":"")+'>'+(isRes?t("reservedBtn"):t("reserve"))+'</button></div>'
+    + '</article>';
+}
+function renderFlash(){
+  var html = FLASH.map(flashCard).join("");
+  document.getElementById("flash-list").innerHTML = html;
+  document.getElementById("flash-list-2").innerHTML = html;
+}
+function renderCounts(){
+  document.getElementById("fav-count").textContent = Object.keys(favs).filter(function(k){return favs[k];}).length;
+  document.getElementById("res-count").textContent = Object.keys(reserved).filter(function(k){return reserved[k];}).length;
+}
+function applyLang(){
+  document.documentElement.lang = lang==="pt" ? "pt-BR" : "es";
+  document.title = (lang==="pt"?"MiraMais — ":"MiraMás — ") + t("tagline");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = PRICES[lang][el.getAttribute("data-price")]; });
+  document.querySelectorAll(".lang-pt,#lang-pt").forEach(function(b){ b.classList.toggle("on", lang==="pt"); });
+  document.querySelectorAll(".lang-es,#lang-es").forEach(function(b){ b.classList.toggle("on", lang==="es"); });
+  renderCats(); renderBiz(); renderFlash(); renderCounts();
+  if(typeof tick==="function") tick();
+}
+
+/* ================= navegação ================= */
+function go(screen){
+  document.querySelectorAll(".screen").forEach(function(s){ s.classList.toggle("active", s.id==="screen-"+screen); });
+  document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-nav")===screen); });
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click", function(){ go(b.getAttribute("data-nav")); });
+});
+document.getElementById("menu-card").addEventListener("click", function(){ go("club"); });
+document.getElementById("menu-offers").addEventListener("click", function(){ go("offers"); });
+document.getElementById("sheet-cta").addEventListener("click", function(){ closeSheet(); go("club"); });
+
+/* idioma */
+document.querySelectorAll(".lang-pt,#lang-pt").forEach(function(b){ b.addEventListener("click", function(){ lang="pt"; applyLang(); }); });
+document.querySelectorAll(".lang-es,#lang-es").forEach(function(b){ b.addEventListener("click", function(){ lang="es"; applyLang(); }); });
+
+/* busca e categorias */
+document.getElementById("search-form").addEventListener("submit", function(e){ e.preventDefault(); });
+document.getElementById("search-input").addEventListener("input", function(e){ query = e.target.value; renderBiz(); });
+document.getElementById("cats").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-cat]"); if(!btn) return;
+  var id = btn.getAttribute("data-cat");
+  activeCat = (activeCat===id) ? null : id;
+  renderCats(); renderBiz();
+});
+
+/* favoritos, reservas e detalhe (delegação) */
+document.addEventListener("click", function(e){
+  var favBtn = e.target.closest("[data-fav]");
+  if(favBtn){
+    e.stopPropagation();
+    var id = favBtn.getAttribute("data-fav");
+    favs[id] = !favs[id];
+    renderBiz(); renderCounts();
+    toast(favs[id] ? t("toastFavOn") : t("toastFavOff"));
+    return;
+  }
+  var resBtn = e.target.closest("[data-reserve]");
+  if(resBtn && !resBtn.disabled){
+    var rid = resBtn.getAttribute("data-reserve");
+    resBtn.disabled = true;
+    fetch("/api/flash/" + encodeURIComponent(rid) + "/reserve", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(data){
+        return {ok: r.ok, status: r.status, data: data};
+      });
+    }).then(function(res){
+      var f = FLASH.filter(function(x){ return String(x.id) === String(rid); })[0];
+      if(res.ok){
+        /* el servidor ya decrementó; +1 porque renderFlash resta la reserva local */
+        if(f && typeof res.data.qty === "number") f.qty = res.data.qty + 1;
+        reserved[rid] = true;
+        renderFlash(); renderCounts();
+        toast(t("toastReserved"), true);
+      } else if(res.status === 409){
+        if(f) f.qty = 0;
+        renderFlash(); renderCounts();
+        toast(t("toastSoldOut"), true);
+      } else {
+        throw new Error("reserve");
+      }
+    }).catch(function(){
+      /* fallback local si la API no responde: comportamiento original */
+      reserved[rid] = true;
+      renderFlash(); renderCounts();
+      toast(t("toastReserved"), true);
+    });
+    return;
+  }
+  var card = e.target.closest("[data-biz]");
+  if(card) openSheet(+card.getAttribute("data-biz"));
+});
+document.addEventListener("keydown", function(e){
+  if(e.key==="Enter" && e.target.matches && e.target.matches("[data-biz]")) openSheet(+e.target.getAttribute("data-biz"));
+  if(e.key==="Escape") closeSheet();
+});
+
+/* sheet */
+var sheetBack = document.getElementById("sheet-back");
+function openSheet(id){
+  var b = BIZ.filter(function(x){return x.id===id;})[0]; if(!b) return;
+  document.getElementById("sheet-cover").style.background = b.color;
+  document.getElementById("sheet-pct").textContent = "-"+b.pct+"%";
+  document.getElementById("sheet-name").textContent = b.name[lang];
+  document.getElementById("sheet-meta").textContent = b.kind[lang] + " · " + b.city + " · " + t("demoNote");
+  document.getElementById("sheet-offer").textContent = b.offer[lang];
+  document.getElementById("sheet-rules").innerHTML = t("rules").map(function(r){ return "<li>"+esc(r)+"</li>"; }).join("");
+  sheetBack.classList.add("open");
+}
+function closeSheet(){ sheetBack.classList.remove("open"); }
+document.getElementById("sheet-close").addEventListener("click", closeSheet);
+sheetBack.addEventListener("click", function(e){ if(e.target===sheetBack) closeSheet(); });
+
+/* toast */
+var toastTimer = null;
+function toast(msg, warn){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (warn ? " warn" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.className = "toast"; }, 3200);
+}
+
+/* contagem regressiva até domingo 23:59 */
+function tick(){
+  var now = new Date();
+  var end = new Date(now); end.setHours(23,59,59,999);
+  var add = (7 - now.getDay()) % 7; /* domingo = 0 */
+  end.setDate(end.getDate() + add);
+  var diff = Math.max(0, end - now);
+  var d = Math.floor(diff/86400000), h = Math.floor(diff/3600000)%24,
+      m = Math.floor(diff/60000)%60, s = Math.floor(diff/1000)%60;
+  function p(n){ return (n<10?"0":"")+n; }
+  document.getElementById("countdown").textContent =
+    t("endsIn")+" "+(d>0 ? d+t("day")+" " : "")+p(h)+":"+p(m)+":"+p(s);
+}
+setInterval(tick, 1000);
+
+/* QR desenhado em canvas (demonstração, padrão fixo) */
+(function drawQR(){
+  var cv = document.getElementById("qr"), ctx = cv.getContext("2d");
+  var N = 25, cell = cv.width / N, seed = 20261230;
+  function rnd(){ seed = (seed*1103515245 + 12345) % 2147483648; return seed/2147483648; }
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle = "#071a33";
+  function finder(x,y){
+    ctx.fillRect(x*cell,y*cell,7*cell,7*cell);
+    ctx.fillStyle="#ffffff"; ctx.fillRect((x+1)*cell,(y+1)*cell,5*cell,5*cell);
+    ctx.fillStyle="#071a33"; ctx.fillRect((x+2)*cell,(y+2)*cell,3*cell,3*cell);
+  }
+  for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+    var inFinder = (x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+    if(!inFinder && rnd()>0.52) ctx.fillRect(x*cell,y*cell,cell,cell);
+  }
+  finder(0,0); finder(N-7,0); finder(0,N-7);
+  /* selo verde no centro */
+  ctx.fillStyle = "#2ee66b";
+  var c = cv.width/2, r = cell*2.1;
+  ctx.beginPath(); ctx.arc(c,c,r,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#071a33";
+  ctx.font = "800 "+(cell*2.4)+"px 'Public Sans',sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("%", c, c+1);
+})();
+
+/* baixar este HTML (arquivo único, abre em qualquer navegador) */
+document.getElementById("download").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "miramais.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast(t("toastDl"));
+});
+
+applyLang();
+tick();
+
+/* Contenido desde la API; si falla, quedan los datos semilla embebidos (fallback) */
+(function loadContent(){
+  if(!window.fetch) return;
+  fetch("/api/content", {headers: {"Accept": "application/json"}})
+    .then(function(r){ if(!r.ok) throw new Error("content"); return r.json(); })
+    .then(function(data){
+      if(data && Array.isArray(data.categories)) CATS = data.categories;
+      if(data && Array.isArray(data.businesses)) BIZ = data.businesses;
+      if(data && Array.isArray(data.flash)) FLASH = data.flash;
+      if(data && data.prices && data.prices.pt && data.prices.es) PRICES = data.prices;
+      applyLang();
+    })
+    .catch(function(){ /* fallback: datos semilla ya renderizados */ });
+})();
+</script>
+</body>
+</html>
