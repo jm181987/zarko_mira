@@ -33,6 +33,7 @@ y precios de planes PT/ES). Nunca pisa datos ya cargados.
 | --- | --- |
 | `GET /` | Sitio público |
 | `GET /admin` | Panel admin |
+| `GET /privacidade` y `/privacidad` | Política de privacidad PT/ES (`public/privacidade.html`) |
 | `GET /healthz` | Salud (`{ ok: true, db: "postgres" \| "memory" }`) |
 | `GET /api/content` | Categorías, empresas, queimas y precios activos (formato del JS original) |
 | `POST /api/flash/:id/reserve` | Reserva una queima: decrementa stock atómicamente si `qty > 0` y devuelve `{ ok, id, qty }` restante. `409` si se agotó, `404` si no existe. |
@@ -41,7 +42,7 @@ y precios de planes PT/ES). Nunca pisa datos ya cargados.
 | `POST/PUT/DELETE /api/admin/businesses[/:id]` | CRUD empresas |
 | `POST/PUT/DELETE /api/admin/flash[/:id]` | CRUD queimas |
 | `POST/PUT/DELETE /api/admin/categories[/:id]` | CRUD categorías |
-| `PUT /api/admin/settings` | Precios de planes (fundador/regular PT/ES) |
+| `PUT /api/admin/settings` | Precios de planes (fundador/regular PT/ES) y modo demostración (`demo`) |
 
 Todo lo que se guarda en el panel se refleja enseguida en el sitio vía API.
 
@@ -116,5 +117,16 @@ ADMIN_PASSWORD=una-clave-segura SESSION_SECRET=un-secreto-largo npm start
 - Las reservas del sitio decrementan el stock real en la base; si la API no
   responde, el frontend cae al comportamiento local original (fallback).
 - Favoritos y el QR de miembro siguen siendo de demostración, como en el
-  HTML original (viven en el navegador, no en la base).
+  HTML original (viven en la memoria del navegador, no en la base).
+- **Modo demostración (por defecto activo):** mientras el contenido sea el
+  semilla, el sitio muestra un aviso visible en todas las pantallas de que
+  empresas, ofertas, precios, tarjeta y perfil son ejemplos, y la política de
+  privacidad PT/ES (`/privacidade`) explica qué datos se usan, para qué, qué
+  proveedores participan (hosting/Coolify + PostgreSQL, Google Fonts), que no
+  hay IA, analytics, cuentas, subidas de archivos, cobro ni renovación
+  automática en el sitio. Al cargar contenido real, desmarcar «Modo
+  demostración» en Admin → Precios de planes (se guarda en `settings.demo`;
+  sin ajuste guardado, la API responde `demo: true`). Antes de salir de demo,
+  revisar también la meta description de `public/index.html`.
+- Tests: `npm test` (servidor en modo memoria; no toca la base).
 - La cuenta regresiva de la queima termina el domingo 23:59, como el original.

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#071a33">
+<meta name="description" content="Política de privacidade do MiraMais / Política de privacidad de MiraMás: que dados são usados, para quê, quais fornecedores participam e o que é demonstração.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Privacidade / Privacidad — MiraMais</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12263d;background:#edf2f7;line-height:1.6}
+  main{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin:8px 0 4px;color:#071a33}
+  h2{font-size:1.35rem;margin:34px 0 8px;color:#071a33}
+  h3{font-size:1.05rem;margin:22px 0 6px;color:#0a2a52}
+  p,li{font-size:1rem}
+  ul{padding-left:22px}
+  .back{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:#0d9b45;text-decoration:none}
+  .updated{color:#5b6f84;font-weight:600;margin-top:0}
+  .demo{background:#fff1e8;border:2px solid #ff6b1a;border-radius:16px;padding:16px 18px;margin:22px 0}
+  .demo strong{color:#e04e00}
+  .card{background:#fff;border:1px solid #dce5ee;border-radius:18px;padding:6px 22px 18px;margin-top:22px}
+  .lang-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+  .lang-nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:#071a33;color:#fff;font-weight:700;text-decoration:none}
+  footer{margin-top:36px;color:#5b6f84;font-weight:600;text-align:center}
+  a{color:#0d9b45}
+  :focus-visible{outline:3px solid #2ee66b;outline-offset:2px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← MiraMais / MiraMás</a>
+  <h1>Privacidade / Privacidad</h1>
+  <p class="updated">Última atualização: 1º de janeiro de 2027 · Última actualización: 1 de enero de 2027</p>
+
+  <nav class="lang-nav" aria-label="Idioma / Idioma">
+    <a href="#pt">Português</a>
+    <a href="#es">Español</a>
+  </nav>
+
+  <!-- ================= PORTUGUÊS ================= -->
+  <section id="pt" lang="pt-BR">
+    <div class="demo">
+      <strong>Versão de demonstração.</strong>
+      Enquanto o aviso de demonstração estiver visível no site, as empresas, ofertas,
+      preços, cartão de membro e perfil exibidos são exemplos: não são descontos vigentes
+      nem uma conta real. Não há cadastro, contratação nem cobrança neste site.
+    </div>
+
+    <div class="card">
+      <h2>Política de privacidade (português)</h2>
+      <p>Esta página explica, de forma direta, quais dados o site MiraMais usa, para quê,
+      quais fornecedores participam e o que o site <em>não</em> faz. Descrevemos apenas o
+      funcionamento real desta versão; se alguma função mudar, esta página será atualizada
+      antes ou junto com a mudança.</p>
+
+      <h3>1. Não há conta de usuário</h3>
+      <p>Este site não tem cadastro nem login para visitantes. O “perfil” e o cartão do clube
+      são uma demonstração fixa, igual para todo mundo: não guardam dados teus no servidor.
+      A busca, os favoritos e as reservas marcadas na tela vivem só na memória do teu
+      navegador enquanto a página está aberta; ao fechar ou recarregar, desaparecem.
+      Não usamos <em>localStorage</em> nem cookies para visitantes.</p>
+
+      <h3>2. Que dados são usados e para quê</h3>
+      <ul>
+        <li><strong>Navegação:</strong> como qualquer site, o servidor recebe o endereço IP,
+          o navegador (<em>user-agent</em>) e a data/hora de cada pedido, e a infraestrutura
+          pode registrá-los em logs. Finalidade: entregar as páginas, segurança e diagnóstico
+          de erros. Não usamos esses dados para publicidade nem perfilamento.</li>
+        <li><strong>Reserva de queima:</strong> ao tocar em “Reservar”, o site envia só o
+          identificador da oferta para baixar o estoque em uma unidade. Não pede nome,
+          telefone, e-mail nem documento, e não cria uma reserva em teu nome.</li>
+        <li><strong>Conteúdo das empresas:</strong> nomes, rubros, cidades, ofertas e preços
+          exibidos são carregados pela administração do site e se publicam para mostrar as
+          ofertas. Se uma empresa real for carregada, só se publica o que a administração
+          carregar para exibição.</li>
+        <li><strong>Painel de administração (/admin):</strong> só para quem administra o site.
+          Ao entrar, cria-se um cookie de sessão (<code>mm_session</code>, <em>httpOnly</em>,
+          até 7 dias) para manter a sessão aberta, e o servidor guarda em memória o IP dos
+          intentos de login falhos para limitar abusos. Finalidade: proteger o painel.</li>
+      </ul>
+
+      <h3>3. Inteligência artificial</h3>
+      <p>Este site não usa inteligência artificial e nenhum dado de visitantes é enviado a
+      serviços de IA. “ZARKO Inteligência Comercial” no rodapé é o nome de quem produziu
+      o aplicativo, não um serviço de IA processando os teus dados.</p>
+
+      <h3>4. Fornecedores que participam</h3>
+      <ul>
+        <li><strong>Hospedagem e base de dados:</strong> o site roda em um servidor administrado
+          com Coolify e guarda o conteúdo (empresas, ofertas, preços e o modo demonstração)
+          em uma base PostgreSQL nessa infraestrutura. É ali que ficam os logs técnicos
+          mencionados acima.</li>
+        <li><strong>Google Fonts:</strong> as páginas principal e de administração carregam
+          fontes de <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>; ao
+          fazê-lo, o Google recebe o IP e o navegador de quem visita, como em qualquer
+          pedido web. Esta página de privacidade não carrega fontes externas.</li>
+        <li><strong>Sem analytics nem publicidade:</strong> não há Google Analytics, pixel de
+          Meta/Facebook nem rastreadores de terceiros, e não vendemos dados de visitantes.</li>
+      </ul>
+
+      <h3>5. Fotos e arquivos</h3>
+      <p>O site não recebe nem guarda fotos ou arquivos de visitantes: não há upload.
+      O conteúdo que a administração apaga no painel é eliminado da base de dados ativa.
+      Não prometemos prazos sobre cópias de segurança da infraestrutura, porque dependem
+      da configuração do servidor.</p>
+
+      <h3>6. Baixa, cancelamento e renovação</h3>
+      <p>Como não há cadastro, assinatura nem pagamento neste site, também não há baixa para
+      pedir aqui nem renovação automática: nenhum cartão é guardado e nada é cobrado ou
+      renovado por este site. Os preços exibidos são apenas informativos (e de demonstração
+      enquanto o aviso estiver visível). Se no futuro houver contratação, ela será fora
+      deste site ou com condições de cancelamento e renovação explicadas antes de contratar,
+      nunca mais difíceis que a contratação.</p>
+
+      <h3>7. Teus direitos e contato</h3>
+      <p>Como não guardamos uma conta nem dados pessoais de visitantes, em geral não há nada
+      para acessar, corrigir ou apagar sobre ti. Se mesmo assim tiveres uma consulta sobre
+      dados (por exemplo, se és uma empresa exibida no site e queres corrigir ou retirar o
+      teu conteúdo), usa o canal pelo qual o MiraMais te contactou ou o canal habitual de
+      contato do MiraMais/ZARKO. Não pedimos senha, documento nem dados bancários para
+      atender uma consulta de privacidade.</p>
+    </div>
+  </section>
+
+  <!-- ================= ESPAÑOL ================= -->
+  <section id="es" lang="es">
+    <div class="demo">
+      <strong>Versión de demostración.</strong>
+      Mientras el aviso de demostración esté visible en el sitio, los comercios, ofertas,
+      precios, tarjeta de miembro y perfil mostrados son ejemplos: no son descuentos vigentes
+      ni una cuenta real. No hay registro, contratación ni cobro en este sitio.
+    </div>
+
+    <div class="card">
+      <h2>Política de privacidad (español)</h2>
+      <p>Esta página explica, de forma directa, qué datos usa el sitio MiraMás, para qué,
+      qué proveedores participan y qué es lo que el sitio <em>no</em> hace. Describimos solo
+      el funcionamiento real de esta versión; si alguna función cambia, esta página se
+      actualizará antes o junto con el cambio.</p>
+
+      <h3>1. No hay cuenta de usuario</h3>
+      <p>Este sitio no tiene registro ni login para visitantes. El “perfil” y la tarjeta del
+      club son una demostración fija, igual para todos: no guardan datos tuyos en el servidor.
+      La búsqueda, los favoritos y las reservas marcadas en pantalla viven solo en la memoria
+      de tu navegador mientras la página está abierta; al cerrar o recargar, desaparecen.
+      No usamos <em>localStorage</em> ni cookies para visitantes.</p>
+
+      <h3>2. Qué datos se usan y para qué</h3>
+      <ul>
+        <li><strong>Navegación:</strong> como cualquier sitio, el servidor recibe la dirección
+          IP, el navegador (<em>user-agent</em>) y la fecha/hora de cada pedido, y la
+          infraestructura puede registrarlos en logs. Finalidad: entregar las páginas,
+          seguridad y diagnóstico de errores. No usamos esos datos para publicidad ni
+          perfilado.</li>
+        <li><strong>Reserva de liquidación:</strong> al tocar “Reservar”, el sitio envía solo
+          el identificador de la oferta para bajar el stock en una unidad. No pide nombre,
+          teléfono, correo ni documento, y no crea una reserva a tu nombre.</li>
+        <li><strong>Contenido de los comercios:</strong> nombres, rubros, ciudades, ofertas y
+          precios mostrados los carga la administración del sitio y se publican para mostrar
+          las ofertas. Si se carga un comercio real, solo se publica lo que la administración
+          cargue para exhibición.</li>
+        <li><strong>Panel de administración (/admin):</strong> solo para quien administra el
+          sitio. Al entrar, se crea una cookie de sesión (<code>mm_session</code>,
+          <em>httpOnly</em>, hasta 7 días) para mantener la sesión abierta, y el servidor
+          guarda en memoria la IP de los intentos de login fallidos para limitar abusos.
+          Finalidad: proteger el panel.</li>
+      </ul>
+
+      <h3>3. Inteligencia artificial</h3>
+      <p>Este sitio no usa inteligencia artificial y ningún dato de visitantes se envía a
+      servicios de IA. “ZARKO Inteligência Comercial” en el pie es el nombre de quien produjo
+      la aplicación, no un servicio de IA procesando tus datos.</p>
+
+      <h3>4. Proveedores que participan</h3>
+      <ul>
+        <li><strong>Hosting y base de datos:</strong> el sitio corre en un servidor administrado
+          con Coolify y guarda el contenido (comercios, ofertas, precios y el modo
+          demostración) en una base PostgreSQL en esa infraestructura. Ahí quedan los logs
+          técnicos mencionados arriba.</li>
+        <li><strong>Google Fonts:</strong> las páginas principal y de administración cargan
+          fuentes de <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>; al
+          hacerlo, Google recibe la IP y el navegador de quien visita, como en cualquier
+          pedido web. Esta página de privacidad no carga fuentes externas.</li>
+        <li><strong>Sin analytics ni publicidad:</strong> no hay Google Analytics, píxel de
+          Meta/Facebook ni rastreadores de terceros, y no vendemos datos de visitantes.</li>
+      </ul>
+
+      <h3>5. Fotos y archivos</h3>
+      <p>El sitio no recibe ni guarda fotos o archivos de visitantes: no hay subida de
+      archivos. El contenido que la administración borra en el panel se elimina de la base
+      de datos activa. No prometemos plazos sobre copias de seguridad de la infraestructura,
+      porque dependen de la configuración del servidor.</p>
+
+      <h3>6. Baja, cancelación y renovación</h3>
+      <p>Como no hay registro, suscripción ni pago en este sitio, tampoco hay una baja para
+      pedir acá ni renovación automática: no se guarda ninguna tarjeta y nada se cobra ni se
+      renueva por este sitio. Los precios mostrados son solo informativos (y de demostración
+      mientras el aviso esté visible). Si en el futuro hay contratación, será fuera de este
+      sitio o con condiciones de cancelación y renovación explicadas antes de contratar,
+      nunca más difíciles que la contratación.</p>
+
+      <h3>7. Tus derechos y contacto</h3>
+      <p>Como no guardamos una cuenta ni datos personales de visitantes, en general no hay nada
+      para acceder, corregir o borrar sobre vos. Si igual tenés una consulta sobre datos
+      (por ejemplo, si sos un comercio mostrado en el sitio y querés corregir o retirar tu
+      contenido), usá el canal por el que MiraMás te contactó o el canal habitual de contacto
+      de MiraMás/ZARKO. No pedimos contraseña, documento ni datos bancarios para atender una
+      consulta de privacidad.</p>
+    </div>
+  </section>
+
+  <footer>App produzido pela / App producida por <b>ZARKO Inteligência Comercial</b></footer>
+</main>
+</body>
+</html>

@@ -2,6 +2,7 @@
 /*
  * MiraMais / MiraMás — servidor mínimo (http nativo de Node + pg).
  * - Sitio público:  GET /            (public/index.html)
+ * - Privacidad:     GET /privacidade y /privacidad (public/privacidade.html, PT/ES)
  * - Panel admin:    GET /admin       (public/admin.html)
  * - API pública:    GET /api/content, POST /api/flash/:id/reserve
  * - API admin:      /api/admin/*     (cookie de sesión firmada)
@@ -109,7 +110,11 @@ function publicContent(data) {
     categories: sortByOrder(data.categories.filter((c) => c.active)),
     businesses: sortByOrder(data.businesses.filter((b) => b.active)),
     flash: sortByOrder(data.flash.filter((f) => f.active)),
-    prices: data.prices
+    prices: data.prices,
+    /* Modo demostración: por defecto SÍ (contenido semilla). Solo pasa a
+     * false cuando la administración lo desmarca en /admin tras cargar
+     * empresas/ofertas/precios reales. */
+    demo: data.demo !== false
   };
 }
 function adminContent(data) {
@@ -117,7 +122,8 @@ function adminContent(data) {
     categories: sortByOrder(data.categories),
     businesses: sortByOrder(data.businesses),
     flash: sortByOrder(data.flash),
-    prices: data.prices
+    prices: data.prices,
+    demo: data.demo !== false
   };
 }
 
@@ -217,7 +223,8 @@ class MemoryStore {
       categories: clone(SEED_CATEGORIES),
       businesses: clone(SEED_BUSINESSES),
       flash: clone(SEED_FLASH),
-      prices: clone(SEED_PRICES)
+      prices: clone(SEED_PRICES),
+      demo: true
     };
   }
   async init() {}
@@ -255,7 +262,11 @@ class MemoryStore {
     if (idx < 0) throw httpError(404, "No encontrado");
     list.splice(idx, 1);
   }
-  async setPrices(prices) { this.data.prices = clone(prices); return clone(prices); }
+  async setPrices(prices, demo) {
+    this.data.prices = clone(prices);
+    if (demo !== undefined) this.data.demo = !!demo;
+    return clone(prices);
+  }
 }
 
 /* ================= store PostgreSQL ================= */
@@ -347,7 +358,9 @@ class PgStore {
     const cats = await this.pool.query("SELECT * FROM categories ORDER BY sort_order, id");
     const biz = await this.pool.query("SELECT * FROM businesses ORDER BY sort_order, id");
     const flash = await this.pool.query("SELECT * FROM flash_offers ORDER BY sort_order, id");
-    const set = await this.pool.query("SELECT value FROM settings WHERE key='prices'");
+    const set = await this.pool.query("SELECT key, value FROM settings WHERE key IN ('prices','demo')");
+    const pricesRow = set.rows.find((r) => r.key === "prices");
+    const demoRow = set.rows.find((r) => r.key === "demo");
     return {
       categories: cats.rows.map((r) => ({ id: r.id, pt: r.label_pt, es: r.label_es, icon: r.icon, sort_order: r.sort_order, active: r.active })),
       businesses: biz.rows.map((r) => ({
@@ -363,7 +376,9 @@ class PgStore {
         to: { pt: Number(r.to_pt), es: Number(r.to_es) },
         sort_order: r.sort_order, active: r.active
       })),
-      prices: set.rows.length ? set.rows[0].value : clone(SEED_PRICES)
+      prices: pricesRow ? pricesRow.value : clone(SEED_PRICES),
+      /* Sin ajuste guardado = demostración (la base sembrada es demo). */
+      demo: demoRow ? demoRow.value === true : true
     };
   }
   async reserve(id) {
@@ -428,10 +443,15 @@ class PgStore {
     const r = await this.pool.query("DELETE FROM " + table + " WHERE id = $1 RETURNING id", [id]);
     if (!r.rows.length) throw httpError(404, "No encontrado");
   }
-  async setPrices(prices) {
+  async setPrices(prices, demo) {
     await this.pool.query(
       "INSERT INTO settings (key,value) VALUES ('prices',$1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
       [JSON.stringify(prices)]);
+    if (demo !== undefined) {
+      await this.pool.query(
+        "INSERT INTO settings (key,value) VALUES ('demo',$1::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+        [JSON.stringify(!!demo)]);
+    }
     return prices;
   }
 }
@@ -580,6 +600,9 @@ async function handle(req, res) {
   if (method === "GET" && (pathname === "/" || pathname === "/index.html")) {
     return sendIndex(req, res);
   }
+  if (method === "GET" && (pathname === "/privacidade" || pathname === "/privacidad" || pathname === "/privacidade.html")) {
+    return sendFile(res, path.join(PUBLIC_DIR, "privacidade.html"), "text/html; charset=utf-8");
+  }
   if (method === "GET" && (pathname === "/admin" || pathname === "/admin.html")) {
     return sendFile(res, path.join(PUBLIC_DIR, "admin.html"), "text/html; charset=utf-8");
   }
@@ -663,9 +686,12 @@ async function handle(req, res) {
       return sendJson(res, 200, adminContent(await store.getAll()));
     }
     if (method === "PUT" && pathname === "/api/admin/settings") {
-      const prices = validatePrices(await readBody(req));
-      await store.setPrices(prices);
-      return sendJson(res, 200, { ok: true, prices: prices });
+      const body = await readBody(req);
+      const prices = validatePrices(body);
+      const demo = body.demo === undefined ? undefined : !!body.demo;
+      await store.setPrices(prices, demo);
+      const currentDemo = demo === undefined ? (await store.getAll()).demo !== false : demo;
+      return sendJson(res, 200, { ok: true, prices: prices, demo: currentDemo });
     }
     const m = pathname.match(/^\/api\/admin\/(categories|businesses|flash)(?:\/([^/]+))?$/);
     if (m) {

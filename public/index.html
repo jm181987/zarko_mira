@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#071a33">
-<meta name="description" content="MiraMais: descontos reais nas empresas da tua cidade. Queima de estoque da semana e clube de descontos em Sant'Ana do Livramento e Rivera.">
+<meta name="description" content="MiraMais (versão de demonstração): empresas, ofertas e preços de exemplo do clube de descontos em Sant'Ana do Livramento e Rivera.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MiraMais">
 <meta property="og:title" content="MiraMais — Descontos reais nas empresas da tua cidade">
-<meta property="og:description" content="Queima de estoque da semana e descontos do clube em Sant'Ana do Livramento e Rivera. Mostra o cartão na loja e o desconto entra na hora.">
+<meta property="og:description" content="Versão de demonstração: empresas, ofertas e preços de exemplo do clube de descontos em Sant'Ana do Livramento e Rivera.">
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="es_UY">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MiraMais — Descontos reais nas empresas da tua cidade">
-<meta name="twitter:description" content="Queima de estoque da semana e descontos do clube em Sant'Ana do Livramento e Rivera.">
+<meta name="twitter:description" content="Versão de demonstração: empresas, ofertas e preços de exemplo do clube de descontos em Sant'Ana do Livramento e Rivera.">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,7 +203,7 @@ h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0;lette
 .profile-card h3{margin:0;font-size:1.15rem}
 .profile-card p{margin:3px 0 0;color:var(--muted);font-weight:600;font-size:.9rem}
 .menu{margin:16px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.menu button,.menu .item{width:100%;display:flex;align-items:center;gap:13px;padding:15px 18px;min-height:56px;font-weight:700;text-align:left;border-top:1px solid var(--line)}
+.menu button,.menu .item,.menu a.item{width:100%;display:flex;align-items:center;gap:13px;padding:15px 18px;min-height:56px;font-weight:700;text-align:left;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .menu>*:first-child{border-top:0}
 .menu .item{cursor:default}
 .menu svg{color:var(--navy2);flex:none}
@@ -215,6 +215,17 @@ h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0;lette
 /* credit */
 .credit{padding:30px 20px 8px;text-align:center;color:var(--muted);font-size:.88rem;font-weight:700}
 .credit b{color:var(--navy2)}
+.privacy-link{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:var(--green-dark);font-weight:800}
+
+/* aviso de demonstração (visível em todas as telas enquanto demo) */
+.demo-banner{
+  margin:14px var(--gutter,20px) 0;background:var(--orange-soft);border:2px solid var(--orange);
+  border-radius:16px;padding:14px 16px;color:#7a2d00;font-size:.95rem;line-height:1.5;
+}
+.demo-banner strong{color:var(--orange-dark)}
+.demo-banner a{color:var(--orange-dark);font-weight:800}
+.plans-note{margin:14px 2px 0;color:var(--muted);font-size:.92rem;line-height:1.55;font-weight:600}
+.profile-demo{color:var(--orange-dark)!important;font-weight:800!important}
 
 /* bottom nav */
 nav{
@@ -449,6 +460,11 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
 </head>
 <body>
 <div class="app">
+  <div class="demo-banner" id="demo-banner" role="note">
+    <strong data-i18n="demoBannerT">Versão de demonstração.</strong>
+    <span data-i18n="demoBanner">Empresas, ofertas, preços, cartão e perfil são exemplos: não são descontos vigentes nem uma conta real. Não há cadastro nem cobrança neste site.</span>
+    <a href="/privacidade" data-i18n="privacyLink">Privacidade</a>
+  </div>
 
   <!-- ================= INÍCIO ================= -->
   <div class="screen active" id="screen-home">
@@ -482,7 +498,7 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
             <span data-i18n="flashTitle">Queima de estoque da semana</span>
           </h2>
         </div>
-        <p class="until"><span data-i18n="flashUntil">Preço de verdade, quantidade limitada.</span>
+        <p class="until"><span data-i18n="flashUntil">Quantidade limitada.</span>
           <span class="count"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="countdown">—</span></span>
         </p>
         <div id="flash-list"></div>
@@ -491,13 +507,13 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
       <section>
         <div class="sec-head">
           <h2 data-i18n="bizTitle">Empresas do clube</h2>
-          <span class="sec-note" data-i18n="demoNote">Demonstração</span>
+          <span class="sec-note demo-only" data-i18n="demoNote">Demonstração</span>
         </div>
         <div class="grid" id="biz-grid"></div>
         <div class="empty" id="biz-empty" hidden data-i18n="empty">Nada por aqui com essa busca. Tenta outro nome ou categoria.</div>
       </section>
 
-      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b><br><a class="privacy-link" href="/privacidade" data-i18n="privacyLink">Privacidade</a></p>
     </main>
   </div>
 
@@ -519,7 +535,7 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
       <section>
         <div class="sec-head">
           <h2 data-i18n="flashTitle">Queima de estoque da semana</h2>
-          <span class="sec-note" data-i18n="demoNote">Demonstração</span>
+          <span class="sec-note demo-only" data-i18n="demoNote">Demonstração</span>
         </div>
         <div id="flash-list-2"></div>
       </section>
@@ -527,7 +543,7 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
         <div class="sec-head"><h2 data-i18n="allOffers">Descontos de sempre</h2></div>
         <div class="grid" id="offers-grid"></div>
       </section>
-      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b><br><a class="privacy-link" href="/privacidade" data-i18n="privacyLink">Privacidade</a></p>
     </main>
   </div>
 
@@ -583,9 +599,10 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
             <p data-i18n="planRegularP">Depois dos 100 fundadores. Anual: paga 10 meses, usa 12.</p>
           </div>
         </div>
+        <p class="plans-note" id="plans-note"></p>
       </section>
 
-      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b><br><a class="privacy-link" href="/privacidade" data-i18n="privacyLink">Privacidade</a></p>
     </main>
   </div>
 
@@ -609,6 +626,7 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
         <div>
           <h3>Maiko M.</h3>
           <p data-i18n="profileMeta">Plano Fundador · Sant'Ana do Livramento / Rivera</p>
+          <p class="profile-demo demo-only" data-i18n="profileDemo">Perfil de demonstração: não é uma conta real e nada fica guardado.</p>
         </div>
       </div>
 
@@ -625,6 +643,10 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
           <span data-i18n="myCard">Meu cartão de membro</span><span class="val">›</span>
         </button>
+        <a class="item" href="/privacidade">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="privacyLink">Privacidade</span><span class="val">›</span>
+        </a>
         <button type="button" id="menu-offers">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
           <span data-i18n="seeOffers">Ver ofertas da semana</span><span class="val">›</span>
@@ -636,7 +658,7 @@ section{padding:clamp(22px,4vw,38px) var(--gutter) 4px}
         <span data-i18n="download">Baixar este HTML</span>
       </button>
 
-      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b></p>
+      <p class="credit"><span data-i18n="credit">App produzido pela</span> <b>ZARKO Inteligência Comercial</b><br><a class="privacy-link" href="/privacidade" data-i18n="privacyLink">Privacidade</a></p>
     </main>
   </div>
 
@@ -740,14 +762,20 @@ var I18N = {
     tagline:"Descontos reais nas empresas da tua cidade",
     searchPh:"Busca empresa, comida, desconto…", searchBtn:"Buscar",
     flashTitle:"Queima de estoque da semana",
-    flashUntil:"Preço de verdade, quantidade limitada. Termina domingo, 23h59.",
+    flashUntil:"Quantidade limitada. Termina domingo, 23h59.",
     bizTitle:"Empresas do clube", demoNote:"Demonstração", demo:"Demo",
+    demoBannerT:"Versão de demonstração.",
+    demoBanner:"Empresas, ofertas, preços, cartão e perfil são exemplos: não são descontos vigentes nem uma conta real. Não há cadastro nem cobrança neste site.",
+    privacyLink:"Privacidade",
+    profileDemo:"Perfil de demonstração: não é uma conta real e nada fica guardado.",
+    plansNoteDemo:"Preços de demonstração. Neste site não há contratação, cobrança nem renovação automática; nenhum cartão fica guardado.",
+    plansNote:"Preços apenas informativos. Neste site não há contratação, cobrança nem renovação automática; qualquer contratação é fora do site, pelo canal combinado, e nenhum cartão fica guardado aqui.",
     empty:"Nada por aqui com essa busca. Tenta outro nome ou categoria.",
     left:"restam", units:"unidades", reserve:"Reservar", reservedBtn:"Reservado ✓",
     offersTitle:"Ofertas", offersSub:"Todos os descontos ativos do clube, num lugar só.",
     allOffers:"Descontos de sempre",
     clubTitle:"Meu clube", clubSub:"Mostra o cartão na loja e o desconto entra na hora.",
-    memberCard:"Cartão de membro · demonstração", memberName:"Membro",
+    memberCard:"Cartão de membro", memberName:"Membro",
     memberSince:"Membro desde", memberSinceVal:"dezembro de 2026", memberCity:"Cidade",
     founderPill:"Plano Fundador ativo",
     howTitle:"Como funciona",
@@ -765,10 +793,10 @@ var I18N = {
     navHome:"Início", navOffers:"Ofertas", navClub:"Clube", navProfile:"Perfil",
     credit:"App produzido pela",
     showCard:"Mostrar meu cartão na loja", close:"Fechar",
-    rules:["Mostra o cartão MiraMais antes de fechar a conta.","Desconto válido pra membros com plano ativo.","Empresa e oferta de demonstração nesta versão."],
+    rules:["Mostra o cartão MiraMais antes de fechar a conta.","Desconto válido pra membros com plano ativo."], ruleDemo:"Empresa e oferta de demonstração nesta versão.",
     toastReserved:"Reservado! Mostra teu cartão na loja pra retirar.",
     toastSoldOut:"Acabou! Essa queima já esgotou.",
-    toastFavOn:"Favoritado. A gente te avisa das novidades dela.",
+    toastFavOn:"Favoritado nesta tela. Não fica guardado ao fechar a página.",
     toastFavOff:"Removido dos favoritos.",
     toastDl:"Baixando o arquivo HTML completo.",
     endsIn:"termina em", day:"d", favLabel:"Favoritar"
@@ -778,14 +806,20 @@ var I18N = {
     tagline:"Descuentos reales en los comercios de tu ciudad",
     searchPh:"Buscá comercio, comida, descuento…", searchBtn:"Buscar",
     flashTitle:"Liquidación de stock de la semana",
-    flashUntil:"Precio real, cantidad limitada. Termina el domingo, 23:59.",
+    flashUntil:"Cantidad limitada. Termina el domingo, 23:59.",
     bizTitle:"Comercios del club", demoNote:"Demostración", demo:"Demo",
+    demoBannerT:"Versión de demostración.",
+    demoBanner:"Comercios, ofertas, precios, tarjeta y perfil son ejemplos: no son descuentos vigentes ni una cuenta real. No hay registro ni cobro en este sitio.",
+    privacyLink:"Privacidad",
+    profileDemo:"Perfil de demostración: no es una cuenta real y nada queda guardado.",
+    plansNoteDemo:"Precios de demostración. En este sitio no hay contratación, cobro ni renovación automática; no se guarda ninguna tarjeta.",
+    plansNote:"Precios solo informativos. En este sitio no hay contratación, cobro ni renovación automática; cualquier contratación es fuera del sitio, por el canal acordado, y acá no se guarda ninguna tarjeta.",
     empty:"Nada por acá con esa búsqueda. Probá otro nombre o categoría.",
     left:"quedan", units:"unidades", reserve:"Reservar", reservedBtn:"Reservado ✓",
     offersTitle:"Ofertas", offersSub:"Todos los descuentos activos del club, en un solo lugar.",
     allOffers:"Descuentos de siempre",
     clubTitle:"Mi club", clubSub:"Mostrá la tarjeta en el comercio y el descuento entra al instante.",
-    memberCard:"Tarjeta de miembro · demostración", memberName:"Miembro",
+    memberCard:"Tarjeta de miembro", memberName:"Miembro",
     memberSince:"Miembro desde", memberSinceVal:"diciembre de 2026", memberCity:"Ciudad",
     founderPill:"Plan Fundador activo",
     howTitle:"Cómo funciona",
@@ -803,10 +837,10 @@ var I18N = {
     navHome:"Inicio", navOffers:"Ofertas", navClub:"Club", navProfile:"Perfil",
     credit:"App producida por",
     showCard:"Mostrar mi tarjeta en el comercio", close:"Cerrar",
-    rules:["Mostrá la tarjeta MiraMás antes de cerrar la cuenta.","Descuento válido para miembros con plan activo.","Comercio y oferta de demostración en esta versión."],
+    rules:["Mostrá la tarjeta MiraMás antes de cerrar la cuenta.","Descuento válido para miembros con plan activo."], ruleDemo:"Comercio y oferta de demostración en esta versión.",
     toastReserved:"¡Reservado! Mostrá tu tarjeta en el comercio para retirar.",
     toastSoldOut:"¡Se agotó! Esta liquidación ya no tiene stock.",
-    toastFavOn:"Favorito guardado. Te avisamos de sus novedades.",
+    toastFavOn:"Favorito en esta pantalla. No queda guardado al cerrar la página.",
     toastFavOff:"Quitado de favoritos.",
     toastDl:"Descargando el archivo HTML completo.",
     endsIn:"termina en", day:"d", favLabel:"Marcar favorito"
@@ -816,6 +850,7 @@ var PRICES = { pt:{founder:"R$ 11,50", regular:"R$ 14,70"}, es:{founder:"$U 95",
 
 /* ================= estado ================= */
 var lang = "pt", activeCat = null, query = "";
+var DEMO = true; /* até a API dizer o contrário, o conteúdo é demonstração */
 var favs = {}, reserved = {};
 function t(k){ return I18N[lang][k]; }
 function money(v){
@@ -837,7 +872,7 @@ function bizCard(b){
   var fav = !!favs[b.id];
   return '<article class="biz" data-biz="'+b.id+'" role="button" tabindex="0" aria-label="'+esc(b.name[lang])+'">'
     + '<div class="cover" style="background:'+b.color+'">'
-    +   '<span class="demo-tag">'+t("demo")+'</span>'
+    +   (DEMO ? '<span class="demo-tag">'+t("demo")+'</span>' : '')
     +   '<span class="glyph">'+icon(b.glyph,64)+'</span>'
     +   '<span class="pct">-'+b.pct+'%</span>'
     + '</div>'
@@ -872,7 +907,7 @@ function flashCard(f){
   var qty = f.qty - (isRes?1:0);
   return '<article class="promo">'
     + '<span class="thumb" style="background:'+f.color+'">'+icon(f.glyph,32)+'</span>'
-    + '<div><h3>'+esc(f.title[lang])+'</h3><p class="shop">'+esc(f.shop[lang])+' · '+t("demo")+'</p>'
+    + '<div><h3>'+esc(f.title[lang])+'</h3><p class="shop">'+esc(f.shop[lang])+(DEMO ? ' · '+t("demo") : '')+'</p>'
     + '<div class="prices"><span class="from">'+money(f.from[lang])+'</span><span class="to">'+money(f.to[lang])+'</span><span class="off">-'+off+'%</span></div></div>'
     + '<div class="side"><p class="stock">'+t("left")+' '+qty+'<small>'+t("units")+'</small></p>'
     + '<button type="button" class="reserve" data-reserve="'+f.id+'"'+((isRes||qty<=0)?" disabled":"")+'>'+(isRes?t("reservedBtn"):t("reserve"))+'</button></div>'
@@ -895,6 +930,13 @@ function applyLang(){
   document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = PRICES[lang][el.getAttribute("data-price")]; });
   document.querySelectorAll(".lang-pt,#lang-pt").forEach(function(b){ b.classList.toggle("on", lang==="pt"); });
   document.querySelectorAll(".lang-es,#lang-es").forEach(function(b){ b.classList.toggle("on", lang==="es"); });
+  /* modo demonstração: aviso global + marcas demo só enquanto DEMO */
+  document.getElementById("demo-banner").hidden = !DEMO;
+  document.querySelectorAll(".demo-only").forEach(function(el){ el.hidden = !DEMO; });
+  document.querySelectorAll('[data-i18n="memberCard"]').forEach(function(el){
+    el.textContent = t("memberCard") + (DEMO ? " · " + t("demoNote").toLowerCase() : "");
+  });
+  document.getElementById("plans-note").textContent = DEMO ? t("plansNoteDemo") : t("plansNote");
   renderCats(); renderBiz(); renderFlash(); renderCounts();
   if(typeof tick==="function") tick();
 }
@@ -985,9 +1027,10 @@ function openSheet(id){
   document.getElementById("sheet-cover").style.background = b.color;
   document.getElementById("sheet-pct").textContent = "-"+b.pct+"%";
   document.getElementById("sheet-name").textContent = b.name[lang];
-  document.getElementById("sheet-meta").textContent = b.kind[lang] + " · " + b.city + " · " + t("demoNote");
+  document.getElementById("sheet-meta").textContent = b.kind[lang] + " · " + b.city + (DEMO ? " · " + t("demoNote") : "");
   document.getElementById("sheet-offer").textContent = b.offer[lang];
-  document.getElementById("sheet-rules").innerHTML = t("rules").map(function(r){ return "<li>"+esc(r)+"</li>"; }).join("");
+  var rules = t("rules").slice(); if(DEMO) rules.push(t("ruleDemo"));
+  document.getElementById("sheet-rules").innerHTML = rules.map(function(r){ return "<li>"+esc(r)+"</li>"; }).join("");
   sheetBack.classList.add("open");
 }
 function closeSheet(){ sheetBack.classList.remove("open"); }
@@ -1071,6 +1114,7 @@ tick();
       if(data && Array.isArray(data.businesses)) BIZ = data.businesses;
       if(data && Array.isArray(data.flash)) FLASH = data.flash;
       if(data && data.prices && data.prices.pt && data.prices.es) PRICES = data.prices;
+      if(data && typeof data.demo === "boolean") DEMO = data.demo;
       applyLang();
     })
     .catch(function(){ /* fallback: datos semilla ya renderizados */ });
