@@ -298,13 +298,17 @@ label.field input:focus,label.field select:focus,label.field textarea:focus{bord
       <div class="sec-head"><h2>Precios de planes</h2></div>
       <form class="card form-card" id="form-prices">
         <h3>Fundador y Regular</h3>
-        <p class="muted">Texto tal cual se muestra en la pantalla Clube/Club, por idioma. Ej.: R$ 11,50 o $U 95.</p>
+        <p class="muted">Texto tal cual se muestra en la pantalla Clube/Club, por idioma. Ej.: R$ 11,50 o $U 95.
+        Este sitio no contrata, no cobra ni renueva suscripciones: estos precios solo se muestran.</p>
         <div class="grid">
           <label class="field">Fundador PT *<input id="p-pt-founder" required></label>
           <label class="field">Regular PT *<input id="p-pt-regular" required></label>
           <label class="field">Fundador ES *<input id="p-es-founder" required></label>
           <label class="field">Regular ES *<input id="p-es-regular" required></label>
         </div>
+        <label class="check" style="margin-top:16px"><input type="checkbox" id="p-demo" checked>
+          <span><b>Modo demostración</b>: aviso visible en el sitio de que empresas, ofertas, precios,
+          tarjeta y perfil son ejemplos. Desmarcalo <b>solo</b> cuando todo el contenido cargado sea real.</span></label>
         <div class="alert error form-error" hidden></div>
         <div class="alert ok" id="prices-ok" hidden>Precios guardados. Ya se ven en el sitio público.</div>
         <div class="form-actions">
@@ -314,7 +318,7 @@ label.field input:focus,label.field select:focus,label.field textarea:focus{bord
     </div>
   </section>
 
-  <p class="credit">App producido por <b>ZARKO Inteligência Comercial</b></p>
+  <p class="credit">App producido por <b>ZARKO Inteligência Comercial</b> · <a href="/privacidad">Privacidad / Privacidade</a></p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -421,6 +425,7 @@ function renderAll() {
     $("p-es-founder").value = content.prices.es.founder;
     $("p-es-regular").value = content.prices.es.regular;
   }
+  $("p-demo").checked = content.demo !== false;
 }
 function loadContent() {
   return api("/api/admin/content").then(function (data) {
@@ -578,7 +583,8 @@ $("form-prices").addEventListener("submit", function (e) {
   $("prices-ok").hidden = true;
   var payload = {
     pt: { founder: val("p-pt-founder"), regular: val("p-pt-regular") },
-    es: { founder: val("p-es-founder"), regular: val("p-es-regular") }
+    es: { founder: val("p-es-founder"), regular: val("p-es-regular") },
+    demo: $("p-demo").checked
   };
   var btn = form.querySelector('[type="submit"]');
   btn.disabled = true; btn.textContent = "Guardando…";
